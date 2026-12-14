@@ -234,3 +234,16 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .lsc #lsx{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;font-size:20px;cursor:pointer}
 .sv img{max-height:58vh;width:auto;max-width:100%;object-fit:contain}
 .sv .btn{margin-top:10px}
+.btn#next{transition:background-color .2s,color .2s,opacity .2s}
+.btn#next.off{background:#fff2b3;color:#6b5d1f}
+@media(prefers-color-scheme:dark){.btn#next.off{background:#4a4220;color:#bfb27a}}
+.ctamsg{max-width:528px;margin:0 auto 8px;text-align:center;font-weight:600;font-size:15px;color:#c93400}
+@media(prefers-color-scheme:dark){.ctamsg{color:#ff9f0a}}
+.ctamsg[hidden]{display:none}
+.need{outline:2px solid #ff9f0a;outline-offset:2px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.need{animation:shk .35s}}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.step input{border:1.5px solid var(--sep);border-radius:10px;background:var(--card2);color:var(--ink);margin:0 6px}
+.step input:placeholder-shown{border-color:#c7c7cc}
+@media(prefers-color-scheme:dark){.step input:placeholder-shown{border-color:#636366}}
+.step input::placeholder{color:var(--sub);font-weight:600;font-size:17px}
