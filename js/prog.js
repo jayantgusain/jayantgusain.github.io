@@ -95,8 +95,8 @@ async function makeCard(){const a=PH.find(p=>p.d==CMP[0]),b=PH.find(p=>p.d==CMP[
  let y=1250;for(const [n,d,u] of rows.slice(0,4)){x.fillStyle='#1c1c1e';x.beginPath();x.roundRect(80,y,920,100,24);x.fill();x.textAlign='left';x.fillStyle='#bbb';x.font=`600 40px ${ff}`;x.fillText(n,120,y+64);x.textAlign='right';x.fillStyle='#ffd60a';x.font=`800 48px ${ff}`;x.fillText(`${d>0?'+':d<0?'−':''}${Math.abs(d).toFixed(1)} ${u}`,960,y+66);y+=120}
  x.textAlign='center';x.fillStyle='#fff';x.font=`700 44px ${ff}`;x.fillText('@jayant.gusain',540,1790);x.fillStyle='#bbb';x.font=`500 32px ${ff}`;x.fillText(L?'फ्री प्लान + ट्रैकर: jayantgusain.github.io':'Free plan + tracker: jayantgusain.github.io',540,1845);
  CARD=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));const u=URL.createObjectURL(CARD);
- $('tout').innerHTML=`<img class="tprev" src="${u}" alt="${pt('tr')}"><div class="fbtns"><button type="button" class="btn" id="tshare">${pt('share')}</button><a class="btn alt" download="my-transformation.jpg" href="${u}">${pt('dl')}</a></div><p class="hint" style="text-align:center">${pt('hold')}</p>`}
-async function shareCard(){if(!CARD)return;const f=new File([CARD],'my-transformation.jpg',{type:'image/jpeg'});gc('transform-share');
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'@jayant.gusain'});return}}catch(e){if(e.name=='AbortError')return}
+ $('tout').innerHTML=`<img class="tprev" src="${u}" alt="${pt('tr')}"><div class="fbtns"><button type="button" class="btn" id="tshare">${pt('share')}</button><a class="btn alt" download="jayant-gusain-transformation.jpg" href="${u}">${pt('dl')}</a></div><p class="hint" style="text-align:center">${pt('hold')}</p>`}
+async function shareCard(){if(!CARD)return;const f=new File([CARD],'jayant-gusain-transformation.jpg',{type:'image/jpeg'});gc('transform-share');
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
 loadPhotos().then(()=>{try{renderHub()}catch(e){console.error(e)}});

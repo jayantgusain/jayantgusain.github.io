@@ -125,9 +125,7 @@ document.addEventListener('click',async e=>{if(e.target.id!='wshare')return;gc('
  const row=(k,v,y)=>{x.fillStyle='#98989d';x.font=`600 40px ${ff}`;x.fillText(k,540,y);x.fillStyle='#fff';x.font=`800 76px ${ff}`;x.fillText(v,540,y+86)};
  row(L?'खाने टिक किए':'Meals ticked',String(s.mt),920);row(L?'लेवल':'Level',`${l.ico} ${l.name} · ${xp} XP`,1120);if(s.dw!=null)row(L?'7 दिन का औसत वज़न':'7-day avg weight',`${s.dw>0?'+':s.dw<0?'−':''}${Math.abs(s.dw).toFixed(1)} kg`,1320);
  x.fillStyle='#1c1c1e';x.beginPath();x.roundRect(80,1560,920,170,40);x.fill();x.fillStyle='#fff';x.font=`700 40px ${ff}`;x.fillText(L?'अपना फ्री प्लान बनाएँ':'Make your free plan',540,1632);x.fillStyle='#ffd60a';x.font=`800 48px ${ff}`;x.fillText('@jayant.gusain',540,1694);
- const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)return;const f=new File([b],'my-week.png',{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My week',text:'@jayant.gusain'});return}}catch(err){if(err.name=='AbortError')return}
- const v=$('sv');v.querySelector('img').src=c.toDataURL('image/png');v.hidden=false});
+ cardShare(c,'jayant-gusain-my-week','week-card-share')});
 
 // ---------- Learn ----------
 const LN=[

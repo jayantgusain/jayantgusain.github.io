@@ -232,3 +232,5 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .lsc .lbt{position:absolute;left:16px;right:16px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
 .lsc .lbt button{flex:1;max-width:240px;min-height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.92);color:#000;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .lsc #lsx{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;font-size:20px;cursor:pointer}
+.sv img{max-height:58vh;width:auto;max-width:100%;object-fit:contain}
+.sv .btn{margin-top:10px}
