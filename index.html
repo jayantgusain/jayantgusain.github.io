@@ -30,6 +30,13 @@ h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:28px 0 10px}
 .ba{margin:0;background:var(--card);border-radius:20px;overflow:hidden}.ba img{display:block;width:100%;height:auto;aspect-ratio:720/680}.ba figcaption{font-size:13px;color:var(--sub);padding:10px 14px 12px}
 #how summary{cursor:pointer;color:var(--bl);font-size:15px;padding:8px 0;list-style:none}#how summary::-webkit-details-marker{display:none}#how summary::after{content:' ›'}#how details[open] summary::after{content:' ⌄'}
 .streak{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 16px;margin:0 0 12px;color:var(--ink);text-decoration:none;font-weight:600}.streak .f{font-size:28px}.streak small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:rgba(255,214,10,.12);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}.tip b{display:block;font-size:13px;letter-spacing:.02em;color:var(--sub);margin-bottom:2px}.tip .e{font-size:22px;line-height:1}
+.wt{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:.5px solid var(--sep)}.wt .t{flex:1}.wt small{display:block;color:var(--sub);font-size:13px;font-weight:400}.wt input{width:84px;font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--ink);text-align:center}.wt button{border:0;border-radius:10px;background:var(--y);color:#000;font:inherit;font-weight:700;padding:9px 14px;min-height:40px;cursor:pointer}
+.trend{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--card2)}.trend .n{font-weight:700}.trend svg{display:block;width:100%;height:70px;margin-top:8px}.trend small{color:var(--sub);font-size:13px;line-height:1.35}
+.tcard.top{margin-top:0;margin-bottom:12px}.hello{font-size:15px;color:var(--sub);margin:-4px 0 10px}
+.cf{position:fixed;top:40%;left:50%;z-index:20;pointer-events:none;font-size:22px;animation:cf 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{0%{transform:translate(-50%,0) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--x)),var(--y2)) rotate(var(--r)) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
 .tcard{background:var(--card);border-radius:20px;padding:16px;margin-top:28px}.tcard h2{margin:0 0 2px}.tcard .hint{margin:0 0 12px;color:var(--sub);font-size:15px}
 .wk{display:flex;justify-content:space-between;margin:4px 0 14px}.wk div{flex:1;text-align:center;font-size:12px;color:var(--sub)}.wk i{display:block;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--card2);border:2px solid var(--sep);display:grid;place-items:center;font-style:normal;font-size:14px}
 .wk i.h{background:linear-gradient(90deg,var(--y) 50%,var(--card2) 50%);border-color:var(--y)}.wk i.f{background:var(--y);border-color:var(--y);color:#000}.wk .now i{outline:2px solid var(--bl);outline-offset:2px}
@@ -484,6 +491,50 @@ document.addEventListener('input',e=>{const id=e.target.id;if(['age','cm','kg'].
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('sheet').hidden)closeSheet()});
 $('steps').addEventListener('click',e=>{if(e.target.id=='whey'){S.whey=S.whey=='y'?'n':'y';S.sw={};sync()}});
 $('shx').addEventListener('click',closeSheet);
+Object.assign(T,{tip_h:['AAJ KA GYAAN','आज का ज्ञान'],
+wt_h:['Today\'s weight','आज का वज़न'],wt_s:['Morning, after toilet, before food','सुबह, टॉयलेट के बाद, खाने से पहले'],wt_b:['Save','सेव'],
+tr_avg:['7-day average','7 दिन का औसत'],tr_vs:['vs last week','पिछले हफ़्ते से'],tr_one:['Daily weight jumps up and down with water. Only this average matters.','रोज़ का वज़न पानी से ऊपर-नीचे होता है। बस यह औसत मायने रखता है।'],tr_need:['Log a few mornings to see your real trend.','असली ट्रेंड देखने के लिए कुछ सुबह वज़न डालें।'],
+hello:[['Welcome back 💪','Wapas aa gaya, badhiya 💪','Aaj ka din bhi apna 💪'],['वापस आ गए, बढ़िया 💪','आज का दिन भी अपना 💪','फिर से स्वागत है 💪']],
+tips:[[
+'Protein first. Put the dal, paneer, chicken or eggs on the plate before the roti and rice.',
+'One day\'s weight means nothing. Salt, water and a late dinner can add 0.5 to 1 kg overnight. Watch the 7-day average.',
+'1 tsp oil is about 40 kcal. Pour tadka oil with a spoon, not straight from the bottle.',
+'Don\'t ban sweets, fit them in. I had 4 KitKats on 14 Dec and still hit 164 g protein. Track it.',
+'Dal is good, but it isn\'t a protein hero: about 7 g in a bowl. Add curd, paneer, soya or eggs.',
+'Count your rotis like you count reps. One plain roti is roughly 100 to 120 kcal, more with ghee.',
+'Lift heavy on a cut. Training is the signal that tells your body to keep its muscle.',
+'Need more burn? Add 2,000 steps a day before you add any cardio.',
+'Sleep 7+ hours. Short sleep makes you hungrier the next day.',
+'Weekends kill most cuts. Plan your treat meal, don\'t freestyle two full days.',
+'Weight stuck? Check 2 weeks of averages before you cut calories. One slow week is often water.',
+'Whey is just milk protein in a box. Useful, not required. The plan works without it.',
+'Take a photo every 2 weeks: same light, same time, same pose. The mirror lies, photos don\'t.',
+'Eat the same breakfast most days. Fewer decisions means fewer mistakes.'],[
+'प्रोटीन पहले। रोटी-चावल से पहले दाल, पनीर, चिकन या अंडे प्लेट में रखें।',
+'एक दिन का वज़न कुछ नहीं बताता। नमक, पानी और देर का डिनर रातों-रात 0.5 से 1 kg बढ़ा सकते हैं। 7 दिन का औसत देखें।',
+'1 छोटा चम्मच तेल ≈ 40 कैलोरी। तड़के का तेल चम्मच से डालें, बोतल से नहीं।',
+'मीठा बंद मत करो, फिट करो। मैंने 14 दिसंबर को 4 KitKat खाए और फिर भी 164 g प्रोटीन पूरा किया। ट्रैक करो।',
+'दाल अच्छी है, पर प्रोटीन हीरो नहीं: एक कटोरी में लगभग 7 g। साथ में दही, पनीर, सोया या अंडे डालें।',
+'रोटी ऐसे गिनो जैसे रेप्स गिनते हो। एक सादी रोटी लगभग 100-120 कैलोरी, घी के साथ ज़्यादा।',
+'कट में भी भारी वज़न उठाओ। ट्रेनिंग ही बॉडी को मसल बचाने का सिग्नल देती है।',
+'और कैलोरी जलानी है? कार्डियो से पहले रोज़ 2,000 कदम ज़्यादा चलो।',
+'7+ घंटे सोओ। कम नींद से अगले दिन भूख ज़्यादा लगती है।',
+'ज़्यादातर कट वीकेंड पर टूटते हैं। ट्रीट मील प्लान करो, पूरे दो दिन फ्रीस्टाइल नहीं।',
+'वज़न अटका है? कैलोरी कम करने से पहले 2 हफ़्ते का औसत देखो। एक धीमा हफ़्ता अक्सर पानी होता है।',
+'व्हे बस डिब्बे में दूध का प्रोटीन है। काम का है, ज़रूरी नहीं। प्लान इसके बिना भी चलता है।',
+'हर 2 हफ़्ते फोटो लो: वही रोशनी, वही समय, वही पोज़। शीशा झूठ बोलता है, फोटो नहीं।',
+'ज़्यादातर दिन एक जैसा नाश्ता करो। कम फैसले, कम गलतियाँ।']]});
+const RET=done;let HELLO=Math.floor(Math.random()*3);
+function wtrend(){const pts=[];for(let i=13;i>=0;i--){const x=DAYS[dkey(dayOff(i))];pts.push(x&&+x.kg>0?+x.kg:null)}
+ const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};const n7=pts.slice(7).filter(x=>x!=null).length;
+ return{pts,a7:avg(pts.slice(7)),a0:avg(pts.slice(0,7)),n7,n:pts.filter(x=>x!=null).length}}
+function trendHTML(){const w=wtrend();if(!w.n)return'';if(w.n<3||w.n7<1)return`<div class="trend"><small>${t('tr_need')}</small></div>`;
+ const v=w.pts.filter(x=>x!=null),lo=Math.min(...v)-.3,hi=Math.max(...v)+.3,X=i=>4+i*(292/13),Y=k=>6+(hi-k)/(hi-lo)*58;
+ const dots=w.pts.map((k,i)=>k==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(k).toFixed(1)}" r="3.5" fill="var(--y)"/>`).join('');
+ const line=w.pts.map((k,i)=>k==null?null:`${X(i).toFixed(1)},${Y(k).toFixed(1)}`).filter(Boolean).join(' ');
+ const ay=Y(w.a7).toFixed(1),d=w.a0!=null&&w.pts.slice(0,7).filter(x=>x!=null).length>=2?w.a7-w.a0:null;
+ return`<div class="trend"><span class="n">${t('tr_avg')}: ${w.a7.toFixed(1)} kg</span>${d!=null?` <small>(${d>0?'+':d<0?'−':''}${Math.abs(d).toFixed(1)} kg ${t('tr_vs')})</small>`:''}<svg viewBox="0 0 300 70" aria-hidden="true"><line x1="0" x2="300" y1="${ay}" y2="${ay}" stroke="var(--sub)" stroke-dasharray="4 4" stroke-width="1"/><polyline points="${line}" fill="none" stroke="var(--y)" stroke-width="2" opacity=".55"/>${dots}</svg><small>${t('tr_one')}</small></div>`}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const em=['🔥','💪','✅','⭐','🎉'];for(let i=0;i<26;i++){const e=document.createElement('span');e.className='cf';e.textContent=em[i%em.length];const a=Math.random()*Math.PI*2,d=120+Math.random()*160;e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y2',(Math.sin(a)*d-80)+'px');e.style.setProperty('--r',(Math.random()*360-180)+'deg');e.style.animationDelay=(Math.random()*.12)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}}
 // Daily checklist + streak: all on the phone, no sign-up
 let DAYS={};try{DAYS=JSON.parse(localStorage.getItem('bs-days')||'{}')}catch(e){}
 const dkey=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
@@ -494,13 +545,18 @@ function renderToday(p){MEALS=Object.keys(p.M).filter(m=>m!='Treat');const k=dke
  const best=Math.max(n,+(localStorage.getItem('bs-best')||0));try{localStorage.setItem('bs-best',best)}catch(x){}
  const wd=L?['र','सो','मं','बु','गु','शु','श']:['S','M','T','W','T','F','S'];
  const dots=[6,5,4,3,2,1,0].map(i=>{const d=dayOff(i),kk=dkey(d),x=DAYS[kk],c=full(kk)?'f':x&&(x.m.length||x.w)?'h':'';return`<div class="${i?'':'now'}"><i class="${c}">${c=='f'?'✓':''}</i>${wd[d.getDay()]}</div>`}).join('');
- const rows=MEALS.map(m=>`<button type="button" class="opt" data-td="${m}" aria-pressed="${e.m.includes(m)}"><span class="t"><b>${T.meals[L][m]}</b></span><span class="ck" aria-hidden="true"></span></button>`).join('')+`<button type="button" class="opt" data-td="__w" aria-pressed="${!!e.w}"><span class="t"><b>${t('td_w')}</b></span><span class="ck" aria-hidden="true"></span></button>`;
+ const rows=MEALS.map(m=>`<button type="button" class="opt" data-td="${m}" aria-pressed="${e.m.includes(m)}"><span class="t"><b>${T.meals[L][m]}</b></span><span class="ck" aria-hidden="true"></span></button>`).join('');const lastKg=(()=>{for(let i=0;i<60;i++){const x=DAYS[dkey(dayOff(i))];if(x&&+x.kg>0)return +x.kg}return +S.kg})();const wrow=`<div class="wt"><span class="t"><b>${t('wt_h')}</b><small>${t('wt_s')}</small></span><input id="tw" type="number" inputmode="decimal" min="35" max="200" step="0.1" aria-label="${t('wt_h')}" value="${+e.kg>0?e.kg:''}" placeholder="${lastKg}"><button type="button" id="twb">${+e.kg>0?'✓':t('wt_b')}</button></div>`;const tipI=Math.floor(new Date(dkey(new Date())).getTime()/864e5)%T.tips[0].length;
  const msg=left?'':(T.ms[L][n]||t('td_done'));
- $('today').innerHTML=`<div class="tcard" id="todaycard"><h2>${t('td_h')}</h2><p class="hint">${left?`${left} ${t('td_left')} · `:''}${t('td_s')}</p><div class="wk">${dots}</div><div class="tl">${rows}</div>${msg?`<p class="win">${msg}</p>`:''}<p class="a2hs">${t('a2hs')}</p></div>`;
+ $('today').innerHTML=`<div class="tcard${RET?' top':''}" id="todaycard">${RET?`<p class="hello">${T.hello[L][HELLO]}</p>`:''}<div class="tip"><span class="e">💡</span><span><b>${t('tip_h')}</b>${T.tips[L][tipI]}</span></div><h2>${t('td_h')}</h2><p class="hint">${left?`${left} ${t('td_left')} · `:''}${t('td_s')}</p><div class="wk">${dots}</div><div class="tl">${rows}${wrow}</div>${trendHTML()}${msg?`<p class="win">${msg}</p>`:''}<p class="a2hs">${t('a2hs')}</p></div>`;
+ if(RET){const td=$('today'),sk=$('streak');if(sk.nextElementSibling!==td)sk.after(td)}
+ {const w=wtrend();if(w.n7>=3&&document.activeElement!==$('cw'))$('cw').value=w.a7.toFixed(1)}
  const sk=$('streak');sk.hidden=false;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false}),m=b.dataset.td,was=full(k);
  if(m=='__w')x.w=!x.w;else x.m=x.m.includes(m)?x.m.filter(y=>y!=m):x.m.concat(m);try{localStorage.setItem('bs-days',JSON.stringify(DAYS))}catch(z){}
- try{navigator.vibrate&&navigator.vibrate(full(k)&&!was?[20,40,20]:8)}catch(z){}renderToday(window._p);});
+ try{navigator.vibrate&&navigator.vibrate(full(k)&&!was?[20,40,20]:8)}catch(z){}if(full(k)&&!was)confetti();renderToday(window._p);});
+function saveTW(){const el=$('tw');if(!el)return;const v=parseFloat(el.value);if(!(v>=35&&v<=200)){el.focus();return}const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false});x.kg=+v.toFixed(1);x.w=true;try{localStorage.setItem('bs-days',JSON.stringify(DAYS))}catch(z){}try{navigator.vibrate&&navigator.vibrate(8)}catch(z){}el.blur();renderToday(window._p)}
+document.addEventListener('click',e=>{if(e.target.id=='twb')saveTW()});
+document.addEventListener('keydown',e=>{if(e.target.id=='tw'&&e.key=='Enter')saveTW()});
 $('streak').addEventListener('click',e=>{e.preventDefault();$('todaycard')?.scrollIntoView({behavior:'smooth',block:'start'})});
 // DM button: copy a short plan summary first, so they only paste it in my DMs (no phone number anywhere)
 $('dm').addEventListener('click',()=>{try{const p=window._p||plan();const tx=`PLAN: ${S.sex=='f'?'F':'M'}, ${S.age} yrs, ${S.cm} cm, ${S.kg} kg · ${T.goal[0][S.goal]||''} · ${r(p.kcal)} kcal, ${p.pro} g protein · ${T.diet[0][S.diet]||''}`;navigator.clipboard&&navigator.clipboard.writeText(tx).catch(()=>{})}catch(e){}});
