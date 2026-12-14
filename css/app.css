@@ -214,3 +214,4 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .tprev{display:block;width:60%;margin:12px auto;border-radius:14px}#tout .fbtns a.btn{text-align:center;text-decoration:none}
 .hnudge{display:flex;width:100%;align-items:center;gap:10px;justify-content:space-between;text-align:left;border:0;border-radius:16px;padding:12px 14px;margin-top:12px;background:color-mix(in srgb,var(--y) 22%,var(--card));color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.hnudge b{flex:none}
 #cr::-webkit-slider-runnable-track{background:var(--y)}#cr::-moz-range-track{background:var(--y)}
+.kcard{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:12px}.kcard p{margin:4px 0 0;color:var(--sub);font-size:14px;line-height:1.4}
