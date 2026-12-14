@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jayant Gusain · Free diet calculator</title>
+<meta name="description" content="Free diet plan in 30 seconds: calories, protein and a desi meal plan for your body. English or Hindi, no sign-up. By @jayant.gusain.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jayantgusain.github.io/"><meta property="og:title" content="Free diet plan in 30 sec · Jayant Gusain">
+<meta property="og:description" content="Desi food, your body. Calories, protein and a full day of meals. No sign-up.">
+<meta property="og:image" content="https://jayantgusain.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jayantgusain.github.io/og.jpg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diet Plan">
 <meta name="claude:search" content="A free step-by-step diet calculator in English or Hindi, with food swaps, a weekly weigh-in check that adjusts calories, a shareable story card and a 12-week projection, that asks a few simple questions one at a time (body, belly, daily activity, gym days, goal, speed, food) and builds daily calories, a protein range, macros and a full desi meal day. Clean iPhone-style look with large titles, grouped lists, a calorie ring and a speed slider in yellow and black. Also called a macro calculator, cut plan generator or diet planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -180,6 +188,10 @@ footer{color:var(--sub);font-size:13px;margin-top:28px;line-height:1.5}
 <div class="field" style="padding:0;background:none"><label for="cw"><span data-t="avgw"></span><small data-t="avgws"></small></label><div class="step"><button type="button" data-d="-1" data-f="cw" aria-label="Less">−</button><input id="cw" type="number" inputmode="decimal" min="35" max="200" step="0.1"><button type="button" data-d="1" data-f="cw" aria-label="More">+</button></div></div>
 <button class="btn" id="save" type="button" style="margin-top:12px" data-t="savewk"></button>
 <div id="log"></div><div id="verdict"></div></div>
+<h2 data-t="bk_h"></h2>
+<div class="card"><p class="hint" style="margin:0" data-t="bk_s"></p>
+<div class="btns"><button class="btn alt" id="bksave" type="button" data-t="bk_save"></button><button class="btn alt" id="bkload" type="button" data-t="bk_load"></button></div>
+<input id="bkfile" type="file" accept=".json,application/json" hidden><p class="fine" id="bkmsg" aria-live="polite"></p></div>
 <h2 data-t="h_work"></h2>
 <div class="list"><ul class="tips"><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li><li data-t="t4"></li></ul></div>
 <footer id="how"><details><summary data-t="howsum"></summary>resting burn uses Katch-McArdle when you pick your belly, otherwise Mifflin-St Jeor (age, height, weight, sex). Belly choice sets an estimated body fat (men 14/19/25/32%, women 20/26/32/38%). Your normal day sets a movement factor (1.2 to 1.5) and each gym day adds 0.05 to it, in line with the standard activity tables (moderately active 1.55, very active 1.725). Fat loss aims for 0.65-1% of body weight a week (slower when you are lean), never more than 30% below maintenance, and never under 1,200 calories for women or 1,500 for men (NIH and AHA/ACC/TOS 2013 guideline; under 18 never below resting burn). Protein on a cut with no gym yet: 2.0 g per kg lean mass or 1.6 g per kg body weight (Leidy 2015: 1.2-1.6 g/kg when losing weight). Protein on a cut: 2.9 g per kg lean mass when lean (Helms 2014: 2.3-3.1), 2.4 otherwise; 2.5 g per kg lean mass when gaining (a surplus spares protein, so needs are a bit lower), or 2.2 g per kg body weight without body fat (Morton 2018). Both at once (recomp): a gentle deficit of 0.5% of body weight a week with lean-mass protein, the way I ran my own cut; works best for beginners and people coming back to the gym. Speed slider, fat loss: 0.35%, 0.5%, balanced (0.65-0.85% by body fat), 0.85% and 1% of body weight a week (lean people capped lower). Build muscle: +100 to +450 kcal. Gain weight: +200 to +650 kcal. Fat about 0.9 g per kg (max 30% of calories), carbs fill the rest. Calories rounded to the nearest 50. Every formula is an estimate: your weekly weight average is the final judge. Food values: Amul and Nutrela pack labels, MuscleBlaze Raw whey, Pintola, Nestle KitKat, IFCT 2017 (moong dal), USDA (atta, egg, chicken, banana, rice). Sabzi is an estimate. Akela mode is my own bachelor day with raw weights (USDA raw chicken breast, raw rice and oats; Nutrela soya label). Ghar ka khana dishes (poha, aloo paratha, besan chilla, upma, rajma, chole, sambhar, khichdi, egg and chicken curry) are home recipe estimates built from raw ingredients (USDA; NIN for poha), each with 1 tsp oil or ghee; your mom's portions may differ, so the weekly check-in corrects for it. Check your weekly average weight and move calories by 100 to 200 if it is not moving. Not medical advice; see a doctor if you have a condition. Food swaps match protein (or calories for roti and rice) and round to whole portions. Weekly check-in: after two slow weeks it suggests 150 kcal less (150 more when gaining); losing over 1% a week or gaining over twice the plan suggests a smaller change the other way.</details></footer>
@@ -349,6 +361,7 @@ h_proj:['Where this takes you','12 हफ़्ते में आप कहा
 daysub:['Tap any food to swap it for the same protein. Weigh dal, soya and atta dry.','किसी भी खाने पर टैप करके उतने ही प्रोटीन वाला दूसरा खाना चुनें। दाल, सोया और आटा सूखा तौलें।'],
 h_chk:['Weekly check-in','हफ़्ते का चेक-इन'],chksub:['Day 1? Just start. Weigh yourself every morning, then come back in 7 days (link in my bio) and save the average. The plan tells you if your calories should change.','पहला दिन? बस शुरू करें। रोज़ सुबह वज़न लें, फिर 7 दिन बाद यहाँ आएँ (लिंक मेरी बायो में है) और औसत सेव करें। प्लान बताएगा कि कैलोरी बदलनी है या नहीं।'],
 avgw:['This week\'s average','इस हफ़्ते का औसत'],avgws:['kg, from your morning weigh-ins','kg, सुबह के वज़न से'],savewk:['Save this week','यह हफ़्ता सेव करें'],
+bk_h:['Your progress is safe','आपकी प्रोग्रेस सुरक्षित है'],bk_s:['Everything stays on this phone. No account, nothing uploaded. New phone, or opening this from Instagram and then Safari/Chrome? Save a backup here and restore it there, so your streak and weights come with you.','सब कुछ इसी फ़ोन पर रहता है। कोई अकाउंट नहीं, कुछ अपलोड नहीं। नया फ़ोन, या इंस्टाग्राम से खोलकर फिर Safari/Chrome में? यहाँ बैकअप सेव करें और वहाँ रिस्टोर करें, ताकि स्ट्रीक और वज़न साथ आएँ।'],bk_save:['Save a backup','बैकअप सेव करें'],bk_load:['Restore a backup','बैकअप रिस्टोर करें'],bk_ok:['Backup saved. Keep the file somewhere safe (Files, Drive or WhatsApp to yourself).','बैकअप सेव हो गया। फ़ाइल सुरक्षित रखें (Files, Drive या खुद को WhatsApp)।'],bk_bad:['That file isn\'t a backup from this app.','यह फ़ाइल इस ऐप का बैकअप नहीं है।'],bk_done:['Restored. Loading your plan…','रिस्टोर हो गया। आपका प्लान खुल रहा है…'],
 h_work:['Make it work','ऐसे काम करेगा'],t1:['Hit your protein every single day, gym day or not.','प्रोटीन रोज़ पूरा करें, जिम जाएँ या नहीं।'],t2:['Added cardio that day, like a 20 min incline walk? Eat about 200 more.','उस दिन कार्डियो किया, जैसे 20 मिनट इनक्लाइन वॉक? लगभग 200 कैलोरी ज़्यादा खाएँ।'],t3:['Weigh yourself every morning and compare weekly averages.','रोज़ सुबह वज़न लें और हफ़्ते का औसत देखें।'],t4:['Scale not moving after 2 weeks? Eat 150 calories less.','2 हफ़्ते में वज़न नहीं बदला? 150 कैलोरी कम खाएँ।'],
 st_h:['Post your plan to your Story','अपना प्लान स्टोरी पर डालें'],st_s:['Tag @jayant.gusain and I\'ll reshare the best ones.','@jayant.gusain टैग करें, सबसे अच्छे मैं रीशेयर करूँगा।'],
 b_story:['Share to Instagram Story','इंस्टाग्राम स्टोरी पर शेयर करें'],b_share:['Send this plan to a friend','यह प्लान दोस्त को भेजें'],b_edit:['Change my answers','जवाब बदलें'],
@@ -583,6 +596,25 @@ $('story').addEventListener('click',async()=>{const c=$('cv');const b=await new 
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My plan',text:'@jayant.gusain'});return}}catch(e){if(e.name=='AbortError')return}
  const v=$('sv');v.querySelector('img').src=c.toDataURL('image/png');v.hidden=false});
 $('sv').addEventListener('click',e=>{if(e.target.id=='sv'||e.target.closest('.x'))$('sv').hidden=true});
-build();show(done?Q.length:-1,1);
+// Backup / restore: the data lives only in this browser, so give people a way to carry it
+const BK=['bs-calc2','bs-days','bs-log','bs-best','bs-done'];
+$('bksave').addEventListener('click',async()=>{const data={};for(const k of BK){const v=localStorage.getItem(k);if(v!=null)data[k]=v}
+ const txt=JSON.stringify({app:'jayant-diet',v:1,at:new Date().toISOString(),data});const name=`diet-plan-backup-${dkey(new Date())}.json`;
+ const f=new File([txt],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});$('bkmsg').textContent=t('bk_ok');return}}catch(e){if(e.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('bkmsg').textContent=t('bk_ok')});
+$('bkload').addEventListener('click',()=>$('bkfile').click());
+$('bkfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text());if(j.app!='jayant-diet'||!j.data||typeof j.data!='object')throw 0;
+  for(const k of BK){if(typeof j.data[k]=='string')localStorage.setItem(k,j.data[k])}
+  $('bkmsg').textContent=t('bk_done');setTimeout(()=>location.reload(),600)}catch(x){$('bkmsg').textContent=t('bk_bad')}e.target.value=''});
+// Ask the browser not to auto-clear this data, and make the page work offline (only on the real site)
+try{localStorage.setItem('bs-v','1')}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{if(done&&order().some(i=>{const q=Q[i];return(q.o&&!q.o.some(o=>String(S[q.k])==o[0]))||(q.k=='body'&&!['age','cm','kg'].every(f=>+S[f]>0))}))done=false;build();show(done?Q.length:-1,1)}catch(err){console.error(err);
+ const d=document.createElement('div');d.className='card';d.style.cssText='margin:20px;text-align:center';
+ d.innerHTML='<b>Something went wrong.</b><p class="hint">Your streak and weights are safe. Tap below to restart the plan questions.</p><button class="btn" type="button">Start fresh</button>';
+ d.querySelector('button').onclick=()=>{try{localStorage.removeItem('bs-calc2');localStorage.removeItem('bs-done')}catch(e){}location.reload()};document.body.prepend(d)}
 }
 </script></body></html>
