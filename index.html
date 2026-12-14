@@ -13,7 +13,7 @@
 <meta name="claude:search" content="A free step-by-step diet calculator in English or Hindi, with food swaps, a weekly weigh-in check that adjusts calories, a shareable story card and a 12-week projection, that asks a few simple questions one at a time (body, belly, daily activity, gym days, goal, speed, food) and builds daily calories, a protein range, macros and a full desi meal day. Clean iPhone-style look with large titles, grouped lists, a calorie ring and a speed slider in yellow and black. Also called a macro calculator, cut plan generator or diet planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=5"></head><body>
+<link rel="stylesheet" href="css/app.css?v=6"></head><body>
 <header class="bar"><button class="back" id="back" type="button" hidden><span data-t="back"></span></button><div class="track" aria-hidden="true"><i id="prog" style="width:0"></i></div><span class="ct" id="ct"></span><button class="lang inst" id="inst" type="button" hidden></button><button class="lang" id="lang" type="button" aria-label="Change language"></button></header>
 <main>
 <section class="scr" id="s-intro">
@@ -52,6 +52,7 @@
 <p class="sub" style="margin-bottom:0" data-t="daysub"></p>
 <div id="meals"></div>
 <div class="tot" id="tot"></div><p class="note" id="note"></p>
+<p class="safe" data-t="safe"></p>
 <div class="card story"><canvas id="cv" width="1080" height="1920" aria-label="Story card preview"></canvas><div><b data-t="st_h"></b><p class="hint" style="margin-top:4px" data-t="st_s"></p></div></div>
 <div class="btns"><button class="btn" id="story" type="button" data-t="b_story"></button><button class="btn alt" id="share" type="button" data-t="b_share"></button><button class="btn alt" id="edit" type="button" data-t="b_edit"></button></div>
 </div>
@@ -91,9 +92,9 @@
 <div id="ish" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="ishh"><div class="sb"><div class="grab"></div><h3 id="ishh"></h3><div id="ishb"></div><button class="btn alt" id="ishx" type="button" style="margin-top:12px"></button></div></div>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div class="sb"><div class="grab"></div><h3 id="shh"></h3><p class="hint" id="shs" style="margin:0 0 12px"></p><div class="list" id="shl"></div><button class="btn alt" id="shx" type="button" style="margin-top:12px" data-t="cancel"></button></div></div>
 <div id="sv" class="sv" hidden role="dialog" aria-label="Your story card"><div><img alt="Your plan as a story card"><p data-t="sv"></p><button class="btn alt x" type="button" data-t="done"></button></div></div>
-<nav class="tabbar" id="tabbar" hidden><button type="button" data-tab="today"><i>🔥</i><span data-t="tb_today"></span></button><button type="button" data-tab="plan"><i>🍽️</i><span data-t="tb_plan"></span></button><button type="button" data-tab="prog"><i>📈</i><span data-t="tb_prog"></span></button><button type="button" data-tab="learn"><i>📚</i><span data-t="tb_learn"></span></button></nav>
+<nav class="tabbar" id="tabbar" role="tablist" hidden><button role="tab" type="button" data-tab="today"><i>🔥</i><span data-t="tb_today"></span></button><button role="tab" type="button" data-tab="plan"><i>🍽️</i><span data-t="tb_plan"></span></button><button role="tab" type="button" data-tab="prog"><i>📈</i><span data-t="tb_prog"></span></button><button role="tab" type="button" data-tab="learn"><i>📚</i><span data-t="tb_learn"></span></button></nav>
 <div class="cta" id="cta"><button class="btn" id="next" type="button"></button><p class="fine" id="fine" data-t="fine"></p></div>
-<script src="js/core.js?v=5"></script>
-<script src="js/game.js?v=5"></script>
-<script src="js/boot.js?v=5"></script>
+<script src="js/core.js?v=6"></script>
+<script src="js/game.js?v=6"></script>
+<script src="js/boot.js?v=6"></script>
 </body></html>
