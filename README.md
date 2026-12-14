@@ -2,9 +2,16 @@
 
 Live at https://jayantgusain.github.io (GitHub Pages: every push to `main` goes live in about a minute).
 
-- `index.html`: the whole app (no build step, no server, no database).
-- `sw.js` + `manifest.webmanifest` + `icon4-*.png` (lion JG icon): offline support and "Add to Home Screen" app icon.
-- `og.jpg`: the preview card shown when the link is shared on WhatsApp/Instagram.
+## Files
+- `index.html`: page structure (questions screen + results with 4 tabs: Today · Plan · Progress · Learn).
+- `css/app.css`: all styles.
+- `js/core.js`: engine (calories, protein, meal plan), questions, results, daily checklist, weight trend, backup, install, stats.
+- `js/game.js`: habit layer: XP + levels, daily mission + challenge, streak freeze, weekly report, Learn cards, Jay's Army counter.
+- `js/boot.js`: starts the app.
+- `sw.js` + `manifest.webmanifest` + `icon4-*.png`: offline support and home-screen app icon.
+- `img/`: food photos (Wikimedia Commons, credits in the page footer). `og.jpg`: link preview card.
 
-User data (plan, streak, weights) is stored only in each visitor's browser (`localStorage` keys `bs-*`).
-Visitors can move it with "Save a backup" / "Restore a backup" on the results page.
+When you change a css/js file, bump its `?v=` number in `index.html` so phones load the new version.
+
+User data stays in each visitor's browser (`localStorage` keys `bs-*`); "Save a backup" moves it between browsers.
+Visit counts: GoatCounter (jayantgusain.goatcounter.com), no cookies.
