@@ -158,7 +158,8 @@ footer{color:var(--sub);font-size:13px;margin-top:28px;line-height:1.5}
 <figure class="ba"><img id="baimg2" alt="Jayant in June 2026 and December 2026" loading="lazy"><figcaption data-t="ba_c"></figcaption></figure>
 <div class="proof"><div class="tile"><div class="k" data-t="pr1"></div><div class="v">173 g</div><div class="s" data-t="pr1s"></div></div><div class="tile"><div class="k" data-t="pr2"></div><div class="v">169 g</div><div class="s" data-t="pr2s"></div></div></div>
 <p class="sub" style="margin-top:12px" data-t="rule"></p>
-<div class="btns"><a class="btn" href="https://www.instagram.com/jayant.gusain/" target="_blank" rel="noopener" data-t="b_follow"></a><a class="btn alt" href="https://ig.me/m/jayant.gusain" target="_blank" rel="noopener" data-t="b_dm"></a></div>
+<div class="btns"><a class="btn" href="https://www.instagram.com/jayant.gusain/" target="_blank" rel="noopener" data-t="b_follow"></a><a class="btn alt" id="dm" href="https://ig.me/m/jayant.gusain" target="_blank" rel="noopener" data-t="b_dm"></a></div>
+<p class="fine" data-t="dm_s"></p>
 <h2 data-t="h_chk"></h2>
 <div class="card"><p class="hint" style="margin:0 0 12px" data-t="chksub"></p>
 <div class="field" style="padding:0;background:none"><label for="cw"><span data-t="avgw"></span><small data-t="avgws"></small></label><div class="step"><button type="button" data-d="-1" data-f="cw" aria-label="Less">−</button><input id="cw" type="number" inputmode="decimal" min="35" max="200" step="0.1"><button type="button" data-d="1" data-f="cw" aria-label="More">+</button></div></div>
@@ -337,7 +338,7 @@ h_work:['Make it work','ऐसे काम करेगा'],t1:['Hit your prot
 st_h:['Post your plan to your Story','अपना प्लान स्टोरी पर डालें'],st_s:['Tag @jayant.gusain and I\'ll reshare the best ones.','@jayant.gusain टैग करें, सबसे अच्छे मैं रीशेयर करूँगा।'],
 b_story:['Share to Instagram Story','इंस्टाग्राम स्टोरी पर शेयर करें'],b_share:['Send this plan to a friend','यह प्लान दोस्त को भेजें'],b_edit:['Change my answers','जवाब बदलें'],
 h_ba:['June vs now','जून बनाम अब'],ba_c:['June: not training yet. Jul–Dec: 5-month natural cut on this exact method. Relaxed vs flexed, different lighting, so judge fairly.','जून: ट्रेनिंग शुरू नहीं की थी। जुलाई–दिसंबर: इसी तरीके से 5 महीने का नैचुरल कट। रिलैक्स्ड बनाम फ्लेक्स्ड, अलग रोशनी, तो सही से आँकें।'],h_proof:['Proof: my real days','सबूत: मेरे असली दिन'],pr1:['27 Nov','27 नवंबर'],pr1s:['protein in 2,096 kcal','प्रोटीन, 2,096 कैलोरी में'],pr2:['10 Dec, with 2 KitKats','10 दिसंबर, 2 KitKat के साथ'],pr2s:['protein in 2,098 kcal','प्रोटीन, 2,098 कैलोरी में'],
-howsum:['How the numbers work (sources)','हिसाब कैसे बना (स्रोत)'],rule:['Protein first. Treats fit in whatever calories are left.','पहले प्रोटीन। मीठा बची हुई कैलोरी में आ जाता है।'],b_follow:['Follow for daily cut meals','रोज़ के कट मील्स के लिए फ़ॉलो करें'],b_dm:['Stuck? DM me PLAN','अटक गए? मुझे PLAN DM करें'],
+howsum:['How the numbers work (sources)','हिसाब कैसे बना (स्रोत)'],rule:['Protein first. Treats fit in whatever calories are left.','पहले प्रोटीन। मीठा बची हुई कैलोरी में आ जाता है।'],b_follow:['Follow for daily cut meals','रोज़ के कट मील्स के लिए फ़ॉलो करें'],b_dm:['Send me your plan on Instagram','अपना प्लान मुझे इंस्टाग्राम पर भेजें'],dm_s:['Your plan gets copied. In my DMs, just paste and send. I reply to every PLAN.','आपका प्लान कॉपी हो जाएगा। मेरे DM में बस पेस्ट करके भेजें। हर PLAN का जवाब देता हूँ।'],
 cancel:['Cancel','रद्द करें'],done:['Done','हो गया'],sv:['Long-press the picture and save it, or take a screenshot. Then post it to your Story and tag @jayant.gusain.','फ़ोटो को दबाकर रखें और सेव करें, या स्क्रीनशॉट लें। फिर स्टोरी पर डालें और @jayant.gusain टैग करें।'],
 age:['Age','उम्र'],years:['years','साल'],height:['Height','लंबाई'],weight:['Weight','वज़न'],over:['Very overweight? Use the weight you want to reach in 6 months.','बहुत ज़्यादा वज़न है? 6 महीने में जो वज़न चाहिए वो डालें।'],
 whey:['I have whey protein','मेरे पास व्हे प्रोटीन है'],wheys:['Makes protein much easier','इससे प्रोटीन पूरा करना आसान होता है'],
@@ -470,6 +471,8 @@ document.addEventListener('input',e=>{const id=e.target.id;if(['age','cm','kg'].
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('sheet').hidden)closeSheet()});
 $('steps').addEventListener('click',e=>{if(e.target.id=='whey'){S.whey=S.whey=='y'?'n':'y';S.sw={};sync()}});
 $('shx').addEventListener('click',closeSheet);
+// DM button: copy a short plan summary first, so they only paste it in my DMs (no phone number anywhere)
+$('dm').addEventListener('click',()=>{try{const p=window._p||plan();const tx=`PLAN: ${S.sex=='f'?'F':'M'}, ${S.age} yrs, ${S.cm} cm, ${S.kg} kg · ${T.goal[0][S.goal]||''} · ${r(p.kcal)} kcal, ${p.pro} g protein · ${T.diet[0][S.diet]||''}`;navigator.clipboard&&navigator.clipboard.writeText(tx).catch(()=>{})}catch(e){}});
 $('save').addEventListener('click',()=>{const w=parseFloat($('cw').value);if(!(w>=35&&w<=200))return;const dt=new Date(),d=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;const last=LOG[LOG.length-1];if(last&&last.d==d)last.w=w;else LOG.push({d,w});save();verdict(window._p)});
 $('lang').addEventListener('click',()=>{L=L?0:1;S.lang=L?'hi':'en';save();build();show(cur,1)});
 $('next').addEventListener('click',()=>go(1));$('back').addEventListener('click',()=>go(-1));
