@@ -8,6 +8,7 @@ Live at https://jayantgusain.github.io (GitHub Pages: every push to `main` goes 
 - `js/core.js`: engine (calories, protein, meal plan), questions, results, daily checklist, weight trend, backup, install, stats.
 - `js/game.js`: habit layer: XP + levels, daily mission + challenge, streak freeze, weekly report, Learn cards, Jay's Army counter.
 - `js/boot.js`: starts the app.
+- `js/food.js` + `js/fooddb.js`: food log and barcode scan; `tools/gen_fooddb.py` rebuilds fooddb.js from IFCT 2017; `js/vendor/zxing.min.js` (Apache-2.0) loads only when scanning.
 - `sw.js` + `manifest.webmanifest` + `icon6-*.png`: offline support and home-screen app icon.
 - `img/`: food photos (Wikimedia Commons, credits in the page footer). `og.jpg`: link preview card.
 

@@ -404,7 +404,7 @@ function renderToday(p){renderGoal(p);MEALS=Object.keys(p.M).filter(m=>m!='Treat
  $('today').innerHTML=`<div class="tcard${RET?' top':''}" id="todaycard"><div class="tip"><span class="e">💡</span><span><b>${t('tip_h')}</b>${T.tips[L][tipI]}</span></div><h2>${t('td_h')}</h2><p class="hint">${left?`${left} ${t('td_left')} · `:''}${t('td_s')}</p><div class="wk">${dots}</div><div class="tl">${rows}${wrow}</div>${msg?`<p class="win">${msg}</p>`:''}${INST.show()?`<div class="icard"><img src="icon6-180.png" alt=""><span class="t"><b>${t('in_h')}</b>${t('in_s')}</span><button type="button" class="instgo">${t('in_b')}</button></div>`:''}</div>`;
  $('trend').innerHTML=trendHTML();$('badges').innerHTML=`<div class="badges">${BADGES.map(([d,e])=>`<span class="${best>=d?'on':''}"><b>${e}</b>${d} ${t('bd_d')}</span>`).join('')}</div>`;
  {const w=wtrend();if(w.n7>=3&&document.activeElement!==$('cw'))$('cw').value=w.a7.toFixed(1)}
- const sk=$('streak');sk.hidden=false;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`;try{renderGame(p,n,best)}catch(e){console.error(e)}}
+ const sk=$('streak');sk.hidden=false;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`;try{renderGame(p,n,best)}catch(e){console.error(e)}try{renderFood(p)}catch(e){console.error(e)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false}),m=b.dataset.td,was=full(k);
  if(m=='__w')x.w=!x.w;else x.m=x.m.includes(m)?x.m.filter(y=>y!=m):x.m.concat(m);try{localStorage.setItem('bs-days',JSON.stringify(DAYS))}catch(z){}
  try{navigator.vibrate&&navigator.vibrate(full(k)&&!was?[20,40,20]:8)}catch(z){}if(full(k)&&!was){confetti();gc('day-complete');const sn=streak();if([3,7,14,30].includes(sn))gc('streak-'+sn)}renderToday(window._p);});
@@ -446,7 +446,7 @@ const gc=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounte
 if(/(^|\.)github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://jayantgusain.goatcounter.com/count';g.onload=()=>setTimeout(()=>{if(RET)gc('return-visit');if(INST.app())gc('opened-as-app')},300);document.head.appendChild(g)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="instagram.com/jayant.gusain"]');if(a)gc('follow-tap')});
 // Backup / restore: the data lives only in this browser, so give people a way to carry it
-const BK=['bs-calc2','bs-days','bs-log','bs-best','bs-done'];
+const BK=['bs-calc2','bs-days','bs-log','bs-best','bs-done','bs-prod'];
 $('bksave').addEventListener('click',async()=>{gc('backup-save');const data={};for(const k of BK){const v=localStorage.getItem(k);if(v!=null)data[k]=v}
  const txt=JSON.stringify({app:'jayant-diet',v:1,at:new Date().toISOString(),data});const name=`diet-plan-backup-${dkey(new Date())}.json`;
  const f=new File([txt],name,{type:'application/json'});
