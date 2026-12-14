@@ -10,7 +10,7 @@ const PT={
  since:['since','से'],first:['First entry saved. Next one shows your change.','पहली एंट्री सेव। अगली बार बदलाव दिखेगा।'],est:['est. max','अनुमानित मैक्स'],
  photos:['Photos','फ़ोटो'],photos_s:['Same spot, same light, every 2-4 weeks. Photos never leave this phone and aren’t in the backup file.','हर 2-4 हफ़्ते, वही जगह, वही रोशनी। फ़ोटो इस फ़ोन से बाहर नहीं जातीं और बैकअप फ़ाइल में नहीं होतीं।'],
  add:['+ Add today’s photo','+ आज की फ़ोटो'],cmp:['Drag to compare','खींचकर तुलना करें'],card:['Make my transformation card','मेरा ट्रांसफ़ॉर्मेशन कार्ड बनाओ'],
- share:['Share to Story','स्टोरी पर शेयर'],dl:['Save image','इमेज सेव'],del:['Delete this photo','यह फ़ोटो हटाएँ'],
+ share:['Share to Story','स्टोरी पर शेयर'],dl:['Save image','इमेज सेव'],hold:['Not saving? Press and hold the picture, then Save.','सेव नहीं हो रहा? फ़ोटो को दबाकर रखें, फिर Save।'],del:['Delete this photo','यह फ़ोटो हटाएँ'],
  need2:['Add a second photo in 2-4 weeks to unlock your before/after slider and transformation card.','2-4 हफ़्ते में दूसरी फ़ोटो जोड़ें, फिर बिफ़ोर/आफ़्टर स्लाइडर और ट्रांसफ़ॉर्मेशन कार्ड खुलेगा।'],
  due:['📸 Photo day! It’s been 4 weeks. Same spot, same light.','📸 फ़ोटो डे! 4 हफ़्ते हो गए। वही जगह, वही रोशनी।'],due0:['📸 Take your Day 1 photo. In a month you’ll be glad you did.','📸 अपनी पहली दिन की फ़ोटो लें। एक महीने बाद आप खुश होंगे।'],go:['Open','खोलें'],
  bad:['Check the number','नंबर जाँचें'],day:['Day','दिन'],tr:['MY TRANSFORMATION','मेरा ट्रांसफ़ॉर्मेशन'],wt:['Weight','वज़न'],
@@ -95,7 +95,7 @@ async function makeCard(){const a=PH.find(p=>p.d==CMP[0]),b=PH.find(p=>p.d==CMP[
  let y=1250;for(const [n,d,u] of rows.slice(0,4)){x.fillStyle='#1c1c1e';x.beginPath();x.roundRect(80,y,920,100,24);x.fill();x.textAlign='left';x.fillStyle='#bbb';x.font=`600 40px ${ff}`;x.fillText(n,120,y+64);x.textAlign='right';x.fillStyle='#ffd60a';x.font=`800 48px ${ff}`;x.fillText(`${d>0?'+':d<0?'−':''}${Math.abs(d).toFixed(1)} ${u}`,960,y+66);y+=120}
  x.textAlign='center';x.fillStyle='#fff';x.font=`700 44px ${ff}`;x.fillText('@jayant.gusain',540,1790);x.fillStyle='#bbb';x.font=`500 32px ${ff}`;x.fillText(L?'फ्री प्लान + ट्रैकर: jayantgusain.github.io':'Free plan + tracker: jayantgusain.github.io',540,1845);
  CARD=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));const u=URL.createObjectURL(CARD);
- $('tout').innerHTML=`<img class="tprev" src="${u}" alt="${pt('tr')}"><div class="fbtns"><button type="button" class="btn" id="tshare">${pt('share')}</button><a class="btn alt" download="my-transformation.jpg" href="${u}">${pt('dl')}</a></div>`}
+ $('tout').innerHTML=`<img class="tprev" src="${u}" alt="${pt('tr')}"><div class="fbtns"><button type="button" class="btn" id="tshare">${pt('share')}</button><a class="btn alt" download="my-transformation.jpg" href="${u}">${pt('dl')}</a></div><p class="hint" style="text-align:center">${pt('hold')}</p>`}
 async function shareCard(){if(!CARD)return;const f=new File([CARD],'my-transformation.jpg',{type:'image/jpeg'});gc('transform-share');
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'@jayant.gusain'});return}}catch(e){if(e.name=='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}

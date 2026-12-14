@@ -443,7 +443,11 @@ $('sv').addEventListener('click',e=>{if(e.target.id=='sv'||e.target.closest('.x'
   if(dx<0&&!$('cta').hidden){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}go(1)}else if(dx>0){try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}go(-1)}},{passive:true})}
 // Anonymous visit + event counts (GoatCounter: no cookies, no personal data). Only on the real site.
 const gc=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}};
-if(/(^|\.)github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://jayantgusain.goatcounter.com/count';g.onload=()=>setTimeout(()=>{if(RET)gc('return-visit');if(INST.app())gc('opened-as-app')},300);document.head.appendChild(g)}
+// Real-phone error reports: only the file, line and error type (never anything the user typed), max 5 per visit, so bugs we can't reproduce in tests still show up on the dashboard.
+const ERRQ=[];let ERRN=0;const errRep=p=>{if(++ERRN>5)return;p=p.replace(/\s+/g,' ').slice(0,90);if(window.goatcounter&&window.goatcounter.count)gc(p);else ERRQ.push(p)};
+window.addEventListener('error',e=>{if(!e||!e.message||/^Script error/.test(e.message)||e.target&&e.target!==window)return;errRep('err/'+String(e.filename||'').split('/').pop().split('?')[0]+':'+(e.lineno||0)+' '+String(e.message).slice(0,60))});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;errRep('err/promise '+String(r&&(r.name||r.message)||r).slice(0,50))});
+if(/(^|\.)github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://jayantgusain.goatcounter.com/count';g.onload=()=>setTimeout(()=>{ERRQ.splice(0).forEach(gc);if(RET)gc('return-visit');if(INST.app())gc('opened-as-app')},300);document.head.appendChild(g)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="instagram.com/jayant.gusain"]');if(a)gc('follow-tap')});
 // Backup / restore: the data lives only in this browser, so give people a way to carry it
 const BK=['bs-calc2','bs-days','bs-log','bs-best','bs-done','bs-prod','bs-ch','bs-chs','bs-name'];
