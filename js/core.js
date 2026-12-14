@@ -424,8 +424,9 @@ $('share').addEventListener('click',async()=>{gc('share-plan');const p=window._p
  try{if(navigator.share){await navigator.share({title:'My diet plan',text:tx});return}}catch(e){if(e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(tx);$('share').textContent=L?'कॉपी हो गया। WhatsApp में पेस्ट करें':'Copied. Paste it in WhatsApp'}catch(e){$('share').textContent=L?'शेयर करने के लिए स्क्रीनशॉट लें':'Screenshot this page to share'}});
 function drawStory(p,cutting){const c=$('cv'),x=c.getContext('2d'),W=1080,ff='-apple-system,BlinkMacSystemFont,Inter,"Noto Sans Devanagari",system-ui,sans-serif';
- x.fillStyle='#000';x.fillRect(0,0,W,1920);const im=$('heroimg');
- try{const ih=im.naturalHeight,iw=im.naturalWidth;if(iw){const h=820,sh=Math.min(ih,iw*h/W);x.drawImage(im,0,0,iw,sh,0,0,W,h);const g=x.createLinearGradient(0,520,0,820);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,520,W,300)}}catch(e){}
+ x.fillStyle='#000';x.fillRect(0,0,W,1920);const gl=x.createRadialGradient(540,1240,60,540,1240,1000);gl.addColorStop(0,'rgba(255,190,20,.22)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,1920);
+ x.textAlign='left';x.fillStyle='#fff';x.font=`900 104px ${ff}`;x.fillText(L?'मेरी डाइट':'My diet is',80,470);x.fillStyle='#ffd60a';x.fillText(L?'तैयार है 🔥':'sorted 🔥',80,600);
+ x.fillStyle='#98989d';x.font=`600 40px ${ff}`;x.fillText(L?'30 सेकंड में, बिल्कुल फ्री':'Made in 30 seconds, free',80,690);
  x.textAlign='left';x.fillStyle='#ffd60a';x.font=`800 64px ${ff}`;x.fillText(L?'मेरा प्लान':'MY PLAN',80,900);
  x.fillStyle='#98989d';x.font=`600 36px ${ff}`;x.fillText(`${p.kg} kg · ${T.goal[L][S.goal]}`,80,960);
  const cx=290,cy=1240,R=190;x.lineWidth=46;x.lineCap='round';x.strokeStyle='#2c2c2e';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
