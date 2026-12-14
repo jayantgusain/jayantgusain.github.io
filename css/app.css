@@ -161,3 +161,4 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#111;color:#fff;border:1px solid rgba(255,214,10,.6);border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:tin .3s cubic-bezier(.2,.8,.2,1);transition:opacity .4s,transform .4s;max-width:90vw;text-align:center}.toast.big{font-size:18px;background:#1a1300}.toast.out{opacity:0;transform:translate(-50%,10px)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.toast{animation:none}.mis .gb i,.lvl .gb i{transition:none}}
+@media(max-width:360px){.wt{flex-wrap:wrap}.wt .t{flex:1 1 100%}.wt input{flex:1}.icard{flex-wrap:wrap}.icard .t{flex:1 1 calc(100% - 60px)}.icard button{width:100%}}

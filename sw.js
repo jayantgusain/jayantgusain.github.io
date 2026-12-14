@@ -1,5 +1,5 @@
 // Offline support. Pages: network first, so every update shows at once; the saved copy is used only offline.
-const C='diet-v5';
+const C='diet-v6';
 const CORE=['/','/manifest.webmanifest','/icon5-192.png','/icon5-512.png','/icon5-180.png','/icon5-mask-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
