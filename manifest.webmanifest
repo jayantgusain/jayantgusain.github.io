@@ -2,13 +2,15 @@
   "name": "Jayant Gusain · Free diet plan",
   "short_name": "Diet Plan",
   "description": "Free desi diet plan: calories, protein and meals for your body. No sign-up.",
-  "start_url": "/",
+  "id": "/",
+  "start_url": "/?src=app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
-    {"src": "icon2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "icon3-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon3-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon3-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

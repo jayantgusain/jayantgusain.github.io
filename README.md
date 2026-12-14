@@ -3,7 +3,7 @@
 Live at https://jayantgusain.github.io (GitHub Pages: every push to `main` goes live in about a minute).
 
 - `index.html`: the whole app (no build step, no server, no database).
-- `sw.js` + `manifest.webmanifest` + `icon-*.png`: offline support and "Add to Home Screen" app icon.
+- `sw.js` + `manifest.webmanifest` + `icon3-*.png` (flame icon): offline support and "Add to Home Screen" app icon.
 - `og.jpg`: the preview card shown when the link is shared on WhatsApp/Instagram.
 
 User data (plan, streak, weights) is stored only in each visitor's browser (`localStorage` keys `bs-*`).
