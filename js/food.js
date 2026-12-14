@@ -2,10 +2,10 @@
 // Food log: what you actually ate today. Ticked plan meals count automatically; anything else is added here.
 // Foods: F (pack labels, plan foods) + FD (fooddb.js, IFCT 2017) + PROD (scanned or typed by the user, kept on this phone).
 const FT={
- f_h:['Aaj kya khaya?','आज क्या खाया?'],f_of:['of','में से'],f_kcal:['kcal eaten','kcal खाया'],f_pro:['protein','प्रोटीन'],
+ f_h:['Aaj ka khana','आज का खाना'],f_fromplan:['From your plan · tick when eaten','आपके प्लान से · खाने पर टिक करें'],f_extra:['Anything else','और कुछ'],f_streak:['Tick every plan meal = 1 day on your streak.','सारे प्लान मील टिक = स्ट्रीक में 1 दिन।'],f_of:['of','में से'],f_kcal:['kcal eaten','kcal खाया'],f_pro:['protein','प्रोटीन'],
  f_left:['Left today','आज बाकी'],f_over:['over today','आज ज़्यादा'],f_add:['+ Add food','+ खाना जोड़ें'],f_scan:['Scan barcode','बारकोड स्कैन'],
  f_plan:['Ticked plan meals count by themselves.','टिक किए प्लान मील अपने-आप जुड़ जाते हैं।'],f_planrow:['Plan meals ticked','टिक किए प्लान मील'],
- f_copy:['Same as yesterday','कल जैसा ही'],f_none:['Nothing logged yet. Ate something outside the plan? Add it in 2 taps.','अभी कुछ नहीं जोड़ा। प्लान से बाहर कुछ खाया? 2 टैप में जोड़ें।'],
+ f_copy:['Same as yesterday','कल जैसा ही'],f_none:['Ate something outside the plan? Chai, samosa, a party plate: add it in 2 taps.','प्लान से बाहर कुछ खाया? चाय, समोसा, पार्टी की प्लेट: 2 टैप में जोड़ें।'],
  f_search:['Search: dal, roti, anda, chai…','खोजें: दाल, रोटी, अंडा, चाय…'],f_recent:['Recent','हाल का'],f_all:['All','सब'],f_done:['Done','हो गया'],
  f_added:['Added','जोड़ा'],f_undo:['Undo','वापस'],f_own:['Not here? Add your own','नहीं मिला? खुद जोड़ें'],
  f_name:['Name','नाम'],f_k:['kcal','kcal'],f_p:['Protein (g)','प्रोटीन (g)'],f_save:['Add','जोड़ें'],f_per:['per 100 g, from the pack label','प्रति 100 g, पैक के लेबल से'],
@@ -44,12 +44,11 @@ function renderFood(p){const el=$('food');if(!el||!p)return;const k=todayK(),e=D
  const tk=p.kcal,tp=p.pro,a=Math.min(1,K/tk),over=K>tk+50,pl=Math.max(0,tp-P);
  const yd=DAYS[dkey(dayOff(1))];const canCopy=!(e.f&&e.f.length)&&yd&&yd.f&&yd.f.length;
  const rows=(e.f||[]).map(([fk,q],i)=>{const it=fItem(fk);if(!it)return'';return`<div class="frow"><span class="t"><b>${esc(it.n)}</b><small>${fq(q)} × ${esc(it.u)} · ${Math.round(it.p*q)} g · ${r(it.kc*q)} kcal</small></span><span class="fqb"><button type="button" data-fm="${i}" aria-label="${ft('f_less')}: ${esc(it.n)}">${q<=0.5?'✕':'−'}</button><button type="button" data-fp="${i}" aria-label="${ft('f_more')}: ${esc(it.n)}">+</button></span></div>`}).join('');
- const prow=e.m&&e.m.length?`<div class="frow plan"><span class="t"><b>✓ ${ft('f_planrow')} (${e.m.length})</b><small>${Math.round(pp)} g · ${r(pk)} kcal</small></span></div>`:'';
+ const SM=swapped(p);const MS=Object.keys(p.M).filter(m=>m!='Treat');
+ const prow=MS.map(m=>{const l=SM[m]||[];let mp=0,mk=0;for(const [fk,q] of l)if(F[fk]){mp+=F[fk][2]*q;mk+=F[fk][3]*q}const on=(e.m||[]).includes(m);return`<button type="button" class="opt fmeal" data-td="${m}" aria-pressed="${on}"><span class="t"><b>${T.meals[L][m]}</b><small class="fm1">${esc(l.map(([fk,q])=>label(fk,q)).join(', '))}</small><small>${Math.round(mp)} g ${ft('f_pro')} · ${r(mk)} kcal</small></span><span class="ck" aria-hidden="true"></span></button>`}).join('');
  el.innerHTML=`<div class="fcard"><h2>${ft('f_h')}</h2><div class="fh"><div class="fring${over?' over':''}" style="--a:${a}" role="img" aria-label="${r(K)} ${ft('f_of')} ${r(tk)} kcal"><b>${r(K)}</b><small>${ft('f_of')} ${r(tk)}<br>kcal</small></div><div class="fp"><b>${Math.round(P)} <span>/ ${tp} g ${ft('f_pro')}</span></b><div class="gb" role="progressbar" aria-label="${ft('f_pro')}" aria-valuemin="0" aria-valuemax="${tp}" aria-valuenow="${Math.round(P)}"><i style="width:${Math.min(100,P/tp*100)}%"></i></div><small>${over?`${r(K-tk)} kcal ${ft('f_over')}`:`${ft('f_left')}: <b>${r(Math.max(0,tk-K))} kcal</b> · <b>${Math.round(pl)} g</b> ${ft('f_pro')}`}</small></div></div>
  ${P>=tp?`<p class="win">${ft('f_pdone')}</p>`:''}${over?`<p class="fmsg">${ft('f_overmsg')}</p>`:''}
- <div class="fbtns"><button type="button" class="btn" id="fadd">${ft('f_add')}</button><button type="button" class="btn alt" id="fscan">📷 ${ft('f_scan')}</button></div>
- ${canCopy?`<button type="button" class="fcopy" id="fcopy">↺ ${ft('f_copy')} (${yd.f.length})</button>`:''}
- <div class="flist">${prow}${rows}</div>${!rows&&!prow?`<p class="hint">${ft('f_none')}</p>`:`<p class="hint">${ft('f_plan')}</p>`}</div>`}
+ <p class="fsec">${ft('f_fromplan')}</p><div class="list fplan">${prow}</div><p class="hint" style="margin:6px 2px 0">${ft('f_streak')}</p><p class="fsec">${ft('f_extra')}</p>${rows?`<div class="flist">${rows}</div>`:`<p class="hint" style="margin:0 2px 8px">${ft('f_none')}</p>`}<div class="fbtns"><button type="button" class="btn" id="fadd">${ft('f_add')}</button><button type="button" class="btn alt" id="fscan">📷 ${ft('f_scan')}</button></div>${canCopy?`<button type="button" class="fcopy" id="fcopy">↺ ${ft('f_copy')} (${yd.f.length})</button>`:''}</div>`}
 function addFood(k,q){const e=dayE(todayK());e.f=e.f||[];const i=e.f.findIndex(x=>x[0]==k);if(i>=0)e.f[i][1]+=q;else e.f.push([k,q]);saveDays();gc('food-add');try{navigator.vibrate&&navigator.vibrate(8)}catch(z){}refreshFood()}
 function refreshFood(){try{renderFood(window._p)}catch(e){console.error(e)}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fm],[data-fp],#fadd,#fscan,#fcopy');if(!b)return;const e=dayE(todayK());

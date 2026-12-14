@@ -192,3 +192,6 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ff2{display:flex;gap:10px}.ferr{color:#d70015;font-size:14px;margin:0;min-height:0}.ferr:empty{display:none}
 .fmsg2{margin:4px 0 0;font-size:15px;color:var(--ink)}
 .fbtns .btn.alt{background:var(--card2);color:var(--ink)}
+.fsec{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);margin:16px 2px 6px}
+.fplan{background:var(--card2)}.fmeal small.fm1{color:var(--ink);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.fcard .fbtns{margin-top:10px}
