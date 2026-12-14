@@ -8,7 +8,7 @@ Live at https://jayantgusain.github.io (GitHub Pages: every push to `main` goes 
 - `js/core.js`: engine (calories, protein, meal plan), questions, results, daily checklist, weight trend, backup, install, stats.
 - `js/game.js`: habit layer: XP + levels, daily mission + challenge, streak freeze, weekly report, Learn cards, Jay's Army counter.
 - `js/boot.js`: starts the app.
-- `sw.js` + `manifest.webmanifest` + `icon5-*.png`: offline support and home-screen app icon.
+- `sw.js` + `manifest.webmanifest` + `icon6-*.png`: offline support and home-screen app icon.
 - `img/`: food photos (Wikimedia Commons, credits in the page footer). `og.jpg`: link preview card.
 
 When you change a css/js file, bump its `?v=` number in `index.html` so phones load the new version.
