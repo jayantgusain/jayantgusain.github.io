@@ -12,7 +12,8 @@ const FT={
  f_g:['How much did you eat? (g)','कितना खाया? (g)'],f_serv:['for 1 serving','1 सर्विंग के लिए'],
  f_scanning:['Reading the barcode…','बारकोड पढ़ रहे हैं…'],f_look:['Looking it up…','ढूँढ रहे हैं…'],
  f_nobar:["Couldn't read a barcode. Take the photo closer, in good light, or type the number.",'बारकोड नहीं पढ़ पाए। पास से, अच्छी रोशनी में फ़ोटो लें, या नंबर टाइप करें।'],
- f_code:['Barcode number','बारकोड नंबर'],f_find:['Find','ढूँढें'],
+ f_code:['Barcode number','बारकोड नंबर'],f_point:['Point at the barcode. It reads by itself.','बारकोड पर कैमरा रखें। अपने-आप पढ़ लेगा।'],f_hard:['Move closer so the barcode fills the box, in good light.','पास लाएँ ताकि बारकोड बॉक्स भर दे, अच्छी रोशनी में।'],f_photo:['Take a photo instead','फ़ोटो लें'],f_type:['Type the number','नंबर टाइप करें'],f_close:['Close','बंद करें'],f_typeit:['Type the number printed under the barcode.','बारकोड के नीचे छपा नंबर टाइप करें।'],
+ f_nocam:["The camera can't open here. Take a photo of the barcode, or type its number. Tip: in Instagram, open the app in your browser for live scanning.",'यहाँ कैमरा नहीं खुल रहा। बारकोड की फ़ोटो लें या नंबर टाइप करें। टिप: Instagram में हों तो ऐप ब्राउज़र में खोलें।'],f_find:['Find','ढूँढें'],
  f_miss:['Not in the free database yet. Type kcal and protein from the pack label once; next time it remembers.','अभी फ्री डेटाबेस में नहीं है। एक बार पैक के लेबल से kcal और प्रोटीन टाइप करें; अगली बार याद रहेगा।'],
  f_offl:["You're offline. Type the numbers from the pack label.",'आप ऑफ़लाइन हैं। पैक के लेबल से नंबर टाइप करें।'],
  f_found:['Found. Check the numbers with the pack, then add.','मिल गया। पैक से नंबर मिला लें, फिर जोड़ें।'],
@@ -52,7 +53,7 @@ function renderFood(p){const el=$('food');if(!el||!p)return;const k=todayK(),e=D
 function addFood(k,q){const e=dayE(todayK());e.f=e.f||[];const i=e.f.findIndex(x=>x[0]==k);if(i>=0)e.f[i][1]+=q;else e.f.push([k,q]);saveDays();gc('food-add');try{navigator.vibrate&&navigator.vibrate(8)}catch(z){}refreshFood()}
 function refreshFood(){try{renderFood(window._p)}catch(e){console.error(e)}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fm],[data-fp],#fadd,#fscan,#fcopy');if(!b)return;const e=dayE(todayK());
- if(b.id=='fadd')return openFood();if(b.id=='fscan'){gc('food-scan-tap');return $('fcam').click()}
+ if(b.id=='fadd')return openFood();if(b.id=='fscan'){gc('food-scan-tap');return liveScan()}
  if(b.id=='fcopy'){const y=DAYS[dkey(dayOff(1))];e.f=(y.f||[]).map(x=>[x[0],x[1]]);saveDays();gc('food-copy');return refreshFood()}
  const i=+(b.dataset.fm??b.dataset.fp);if(!e.f||!e.f[i])return;if(b.dataset.fp!=null)e.f[i][1]+=e.f[i][1]<1?0.5:1;else{const q=e.f[i][1];e.f[i][1]=q>1?q-1:q-0.5;if(e.f[i][1]<=0)e.f.splice(i,1)}saveDays();refreshFood()});
 // ---- Add-food sheet
@@ -88,22 +89,49 @@ function ownForm(){$('fsh').textContent=ft('f_own');showForm({mode:'own',n:($('f
 function saveForm(){const n=($('fn').value||'').trim().slice(0,60),k=parseFloat($('fk').value),p=parseFloat($('fpro').value)||0,per=FMODE.mode=='prod',g=per?parseFloat($('fgr').value):100;
  if(!n||!(k>=0&&k<=(per?950:3000))||!(p>=0&&p<=100)||!(g>=1&&g<=2000)||(per&&p*4>k*1.15+8)){$('ferr').textContent=L?'नाम और सही नंबर भरें (प्रोटीन kcal से ज़्यादा नहीं हो सकता)।':'Add a name and real numbers (protein can’t be more than the kcal allow).';return}
  const key=per&&FMODE.code?'b:'+FMODE.code:'c:'+Date.now().toString(36);PROD[key]=per?{n,k,p,g,b:FMODE.code||''}:{n,k,p,g:100};saveProd();addFood(key,1);gc(per?'food-barcode-add':'food-custom');toast(`${ft('f_added')}: ${n}`);closeFood()}
-// ---- Barcode: photo -> code (BarcodeDetector, else ZXing loaded on demand) -> Open Food Facts
-let ZX=null;const loadZX=()=>ZX||(ZX=new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/vendor/zxing.min.js';s.onload=()=>ok(window.ZXing);s.onerror=no;document.head.appendChild(s)}));
-async function decodeFile(file){const bmp=await createImageBitmap(file);const sc=Math.min(1,1400/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- if('BarcodeDetector' in window){try{const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const r=await d.detect(c);if(r[0])return r[0].rawValue}catch(e){}}
- const Z=await loadZX();const hints=new Map();hints.set(Z.DecodeHintType.TRY_HARDER,true);hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);
- const rd=new Z.MultiFormatReader();rd.setHints(hints);for(const rot of [0,90]){let cv=c;if(rot){cv=document.createElement('canvas');cv.width=c.height;cv.height=c.width;const x=cv.getContext('2d');x.translate(cv.width/2,cv.height/2);x.rotate(Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2)}
-  try{const bb=new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)));return rd.decode(bb).getText()}catch(e){}}
+// ---- Barcode: live camera (or a photo) -> code (BarcodeDetector, else zxing-cpp WASM loaded on demand) -> Open Food Facts
+let ZX=null;const loadZX=()=>ZX||(ZX=new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/vendor/zxing-wasm-reader.js?v=1';s.onload=()=>{const Z=window.ZXingWASM;Z.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?new URL('js/vendor/zxing_reader.wasm',location.href).href:pre+p},fireImmediately:true});ok(Z)};s.onerror=e=>{ZX=null;no(e)};document.head.appendChild(s)}));
+const BFMT=['EAN13','EAN8','UPCA','UPCE'];let BD=null;
+if('BarcodeDetector' in window){try{BarcodeDetector.getSupportedFormats().then(f=>{if(f.includes('ean_13'))BD=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}).catch(()=>{})}catch(e){}}
+const okCode=t=>typeof t=='string'&&/^\d{8,14}$/.test(t)?t:null;
+async function readCanvas(c,hard){if(BD){try{const r=await BD.detect(c);const t=r.map(x=>okCode(x.rawValue)).find(Boolean);if(t)return t}catch(e){}}
+ const Z=await loadZX();const id=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height);
+ const r=await Z.readBarcodes(id,{formats:BFMT,tryHarder:hard,tryRotate:true,tryInvert:false,tryDownscale:true,maxNumberOfSymbols:1});const g=r.find(x=>x.isValid);return g?okCode(g.text):null}
+function drawTo(src,sw,sh,L,rot,cut){const sc=Math.min(1,L/Math.max(sw,sh));const w=sw*sc,h=sh*sc,r=rot*Math.PI/180;const cw=Math.round(Math.abs(w*Math.cos(r))+Math.abs(h*Math.sin(r))),ch=Math.round(Math.abs(w*Math.sin(r))+Math.abs(h*Math.cos(r)));
+ const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.translate(cw/2,ch/2);x.rotate(r);
+ if(cut)x.drawImage(src,cut[0],cut[1],cut[2],cut[3],-w/2,-h/2,w,h);else x.drawImage(src,-w/2,-h/2,w,h);return c}
+async function decodeFile(file){const bmp=await createImageBitmap(file);const t0=Date.now();
+ for(const [L,rot] of [[1600,0],[4100,0],[1000,0],[2400,-20],[2400,20],[1600,-38],[1600,38]]){if(Date.now()-t0>9000)break;const t=await readCanvas(drawTo(bmp,bmp.width,bmp.height,L,rot),true);if(t)return t}
  return null}
-function scanUI(msg){$('fsh').textContent=ft('f_scan');$('fl').hidden=true;$('fq').hidden=$('fcats').hidden=true;$('fform').hidden=false;$('fform').innerHTML=`<p class="hint fmsg2">${msg}</p><div class="ff2"><label class="ff">${ft('f_code')}<input id="fcode" type="text" inputmode="numeric" maxlength="14" autocomplete="off"></label><button type="button" class="btn" id="fcodego" style="align-self:end">${ft('f_find')}</button></div><p class="hint">${ft('f_privacy')}</p>`;$('fsheet').hidden=false}
+// Live scanner: point the camera, it reads by itself. Falls back to photo / typing when the camera isn't allowed (e.g. some in-app browsers).
+let LSC=null;
+function liveStop(){if(!LSC)return;LSC.on=false;clearTimeout(LSC.hint);if(LSC.st)LSC.st.getTracks().forEach(t=>t.stop());const el=$('lsc');if(el)el.remove();document.removeEventListener('visibilitychange',liveVis);LSC=null}
+function liveVis(){if(document.hidden)liveStop()}
+async function liveScan(){if(LSC)return;if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){gc('scan-live-none');return scanUI(ft('f_nocam'))}
+ const el=document.createElement('div');el.id='lsc';el.className='lsc';el.setAttribute('role','dialog');el.setAttribute('aria-label',ft('f_scan'));
+ el.innerHTML=`<video playsinline muted autoplay></video><div class="lbox"><i></i></div><p class="lmsg" aria-live="polite">${ft('f_point')}</p><div class="lbt"><button type="button" id="lsphoto">${ft('f_photo')}</button><button type="button" id="lstype">${ft('f_type')}</button></div><button type="button" id="lsx" aria-label="${ft('f_close')}">✕</button>`;
+ document.body.appendChild(el);LSC={on:true};const ls=LSC;document.addEventListener('visibilitychange',liveVis);gc('scan-live-open');
+ try{ls.st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})}
+ catch(e){const n=e&&e.name||'err';liveStop();gc('scan-live-fail/'+n);return scanUI(ft('f_nocam'))}
+ if(!ls.on){ls.st.getTracks().forEach(t=>t.stop());return}
+ const tr=ls.st.getVideoTracks()[0];try{const cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+ const v=el.querySelector('video');v.srcObject=ls.st;try{await v.play()}catch(e){}
+ loadZX().catch(()=>{});ls.hint=setTimeout(()=>{const m=el.querySelector('.lmsg');if(m&&ls.on)m.textContent=ft('f_hard')},9000);
+ let n=0;const tick=async()=>{if(!ls.on)return;if(v.readyState>=2&&v.videoWidth){const vw=v.videoWidth,vh=v.videoHeight;const cw=vw*.86,chh=Math.min(vh*.5,cw*.75);
+   const c=drawTo(v,cw,chh,1280,0,[(vw-cw)/2,(vh-chh)/2,cw,chh]);let t=null;try{t=await readCanvas(c,(n++%3)==2)}catch(e){}
+   if(t&&ls.on){liveStop();try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}gc('scan-read');gc('scan-live-read');return lookup(t)}}
+  if(ls.on)setTimeout(tick,120)};tick()}
+document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id=='lsx'){liveStop();return}
+ if(id=='lsphoto'||id=='fphoto'){liveStop();gc('scan-photo-tap');return $('fcam').click()}
+ if(id=='lstype'){liveStop();gc('scan-type-tap');scanUI(ft('f_typeit'));setTimeout(()=>{const i=$('fcode');if(i)i.focus()},50)}});
+function scanUI(msg){$('fsh').textContent=ft('f_scan');$('fx').textContent=ft('f_done');$('fl').hidden=true;$('fq').hidden=$('fcats').hidden=true;$('fform').hidden=false;$('fform').innerHTML=`<p class="hint fmsg2">${msg}</p><div class="ff2"><label class="ff">${ft('f_code')}<input id="fcode" type="text" inputmode="numeric" maxlength="14" autocomplete="off"></label><button type="button" class="btn" id="fcodego" style="align-self:end;flex:none;width:auto;padding:0 22px">${ft('f_find')}</button></div><button type="button" class="ybtn" id="fphoto">📷 ${ft('f_photo')}</button><p class="hint">${ft('f_privacy')}</p>`;$('fsheet').hidden=false}
 async function lookup(code){if(!/^\d{8,14}$/.test(code)){scanUI(ft('f_nobar'));return}
  if(PROD['b:'+code]){const x=PROD['b:'+code];gc('scan-known');$('fsh').textContent=x.n;return showForm({mode:'prod',code,n:x.n,k:x.k,p:x.p,g:x.g,msg:ft('f_found')})}
  scanUI(ft('f_look'));$('fcode').value=code;
  if(!navigator.onLine){gc('scan-offline');return showForm({mode:'prod',code,msg:ft('f_offl')})}
  try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),7000);const res=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_en,brands,nutriments,serving_quantity`,{signal:ac.signal});clearTimeout(to);const j=await res.json();const pr=j&&j.status==1&&j.product;const nu=pr&&pr.nutriments||{};
   let k=nu['energy-kcal_100g'];if(k==null&&nu['energy_100g']!=null)k=nu['energy_100g']/4.184;const p=nu['proteins_100g'];
-  if(pr&&k!=null){gc('scan-found');const n=[(pr.brands||'').split(',')[0],pr.product_name_en||pr.product_name].filter(Boolean).join(' ').trim().slice(0,60);$('fsh').textContent=ft('f_scan');return showForm({mode:'prod',code,n,k:Math.round(k*10)/10,p:p!=null?Math.round(p*10)/10:'',g:Math.round(+pr.serving_quantity)||100,msg:ft('f_found')})}
+  if(pr&&k!=null){gc('scan-found');const br=(pr.brands||'').split(',')[0].trim(),pn=(pr.product_name_en||pr.product_name||'').trim();const n=(br&&!pn.toLowerCase().includes(br.toLowerCase())?br+' '+pn:pn||br).trim().slice(0,60);$('fsh').textContent=ft('f_scan');return showForm({mode:'prod',code,n,k:Math.round(k*10)/10,p:p!=null?Math.round(p*10)/10:'',g:Math.round(+pr.serving_quantity)||100,msg:ft('f_found')})}
   gc('scan-miss');showForm({mode:'prod',code,n:pr&&(pr.product_name||'')||'',msg:ft('f_miss')})}
  catch(e){gc('scan-error');showForm({mode:'prod',code,msg:navigator.onLine?ft('f_miss'):ft('f_offl')})}}
 document.addEventListener('change',async e=>{if(e.target.id!='fcam')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;scanUI(ft('f_scanning'));

@@ -222,3 +222,13 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ysum{background:var(--card);border-radius:12px;padding:12px;margin:12px 0 4px;font-size:15px;line-height:1.45}
 .ytips{margin:0;padding-left:20px;font-size:15px;line-height:1.5}.ytips li{margin-bottom:6px}
 .yfest{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px}.yfest summary{font-weight:700;cursor:pointer;min-height:28px}.yfest p{margin:8px 0 0;font-size:15px;line-height:1.45}
+.lsc{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center}
+.lsc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lsc .lbox{position:relative;width:86%;max-width:520px;aspect-ratio:2/1;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5);outline:3px solid var(--y)}
+.lsc .lbox i{position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+@media (prefers-reduced-motion:no-preference){.lsc .lbox i{animation:lsl 1.6s ease-in-out infinite alternate}}
+@keyframes lsl{from{top:20%}to{top:80%}}
+.lsc .lmsg{position:absolute;left:16px;right:16px;top:max(64px,calc(env(safe-area-inset-top) + 56px));margin:0;text-align:center;color:#fff;font-weight:600;font-size:17px;text-shadow:0 1px 4px #000}
+.lsc .lbt{position:absolute;left:16px;right:16px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.lsc .lbt button{flex:1;max-width:240px;min-height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.92);color:#000;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.lsc #lsx{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;font-size:20px;cursor:pointer}
