@@ -5,7 +5,7 @@
 Object.assign(T,{
 tb_today:['Today','आज'],tb_plan:['Plan','प्लान'],tb_prog:['Progress','प्रोग्रेस'],tb_learn:['Learn','सीखें'],
 day_h:['Today','आज'],
-ms_h:['AAJ KA MISSION','आज का मिशन'],ms_meals:['Tick all meals','सारे खाने टिक करें'],ms_wt:['Morning weight','सुबह का वज़न'],ms_plan:['Made your plan','प्लान बनाया'],
+ms_h:['AAJ KA MISSION','आज का मिशन'],ms_ch2:['AAJ KA CHALLENGE · 30 SEC','आज का चैलेंज · 30 सेकंड'],ms_meals:['Tick all meals','सारे खाने टिक करें'],ms_wt:['Morning weight','सुबह का वज़न'],ms_plan:['Made your plan','प्लान बनाया'],
 ms_ch:['30-sec challenge','30 सेकंड चैलेंज'],ms_go:['Done ✓','हो गया ✓'],ms_full:['Mission complete 🦁','मिशन पूरा 🦁'],ms_of:['of','में से'],
 rw_h:['Surprise reward','सरप्राइज़ इनाम'],rw_jack:['JACKPOT 🦁','जैकपॉट 🦁'],
 lv_xp:['XP','XP'],lv_next:['to','तक'],lv_max:['Top level. Sher hai tu 👑','टॉप लेवल। शेर है तू 👑'],lv_up:['Level up! Ab tu','लेवल अप! अब तू'],
@@ -17,7 +17,7 @@ fz_saved:['❄️ You missed yesterday, so your weekly streak freeze saved your 
 tz_h:['🔒 Unlocks tomorrow','🔒 कल खुलेगा'],tz_ch:['New challenge','नया चैलेंज'],tz_card:['Learn card','Learn कार्ड'],tz_day:['Day','दिन'],tz_streak:['streak','स्ट्रीक'],
 wr_h:['Your week','तेरा हफ़्ता'],wr_sun:['Sunday report card 📋','संडे रिपोर्ट कार्ड 📋'],wr_days:['full days','पूरे दिन'],wr_meals:['meals ticked','खाने टिक'],wr_xp:['XP earned','XP कमाया'],wr_wt:['7-day avg','7 दिन औसत'],
 wr_g:[['Naya hafta, naya mauka. Start with 1 day.','Good start. Next week aim for 1 more day.','Solid week. Consistency is building.','Sher wala hafta 🦁 Keep it going.'],['नया हफ़्ता, नया मौका। 1 दिन से शुरू करो।','अच्छी शुरुआत। अगले हफ़्ते 1 दिन और।','बढ़िया हफ़्ता। आदत बन रही है।','शेर वाला हफ़्ता 🦁 ऐसे ही चलते रहो।']],
-wr_share:['Share my week (tag @jayant.gusain)','मेरा हफ़्ता शेयर करें (@jayant.gusain टैग करें)'],
+wr_share:['Share my week','मेरा हफ़्ता शेयर करें'],
 army_h:['Jay\'s Army','जय की आर्मी'],army_s:['people have made their plan here','लोग यहाँ अपना प्लान बना चुके'],
 ln_h:['1-minute lessons','1 मिनट के सबक'],ln_s:['A new card unlocks every day. +10 XP each.','हर दिन नया कार्ड खुलता है। हर एक पर +10 XP।'],ln_done:['Got it ✓ +10 XP','समझ गया ✓ +10 XP'],ln_read:['Done ✓','पूरा ✓'],ln_lock:['Unlocks tomorrow','कल खुलेगा'],ln_reels:['Watch my reels on Instagram','इंस्टाग्राम पर मेरी रील्स देखें']
 });
@@ -91,17 +91,18 @@ function renderGame(p,n,best){const k=todayK(),x=DAYS[k]||{m:[]};
  const ch=chOf(k),mealsOk=MEALS.every(m=>(x.m||[]).includes(m)),wtOk=+x.kg>0,chOk=!!x.c,first=S.start&&S.start.d==k&&localStorage.getItem('bs-done')=='1';
  const items=(first?[[t('ms_plan'),true]]:[]).concat([[`${t('ms_meals')} (${(x.m||[]).filter(m=>MEALS.includes(m)).length}/${MEALS.length})`,mealsOk],[t('ms_wt'),wtOk],[`${t('ms_ch')}`,chOk]]);
  const dn=items.filter(i=>i[1]).length,all=dn==items.length,rw=rewardOf(k);
- $('mission').innerHTML=`<div class="mis${all?' done':''}"><div class="mh"><b>${t('ms_h')}</b><span>${dn} ${t('ms_of')} ${items.length}</span></div><div class="gb"><i style="width:${dn/items.length*100}%"></i></div>
- <ul>${items.map(([s,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${s}</li>`).join('')}</ul>
+ const dIn=S.start&&S.start.d?Math.max(0,dayNo(k)-dayNo(S.start.d)):0;window._dIn=dIn;
+ // Day 1 stays simple: only food, weight and install. Extras arrive from day 2.
+ $('mission').innerHTML=dIn<1?'':`<div class="mis${chOk?' done':''}"><div class="mh"><b>${t('ms_ch2')}</b></div>
  <div class="chal"><span class="ce">${ch[0]}</span><span class="ct">${L?ch[2]:ch[1]}</span>${chOk?`<span class="rw">+${rw} XP</span>`:`<button type="button" id="chgo">${t('ms_go')}</button>`}</div>
- ${all?`<p class="win">${t('ms_full')}</p>`:''}${FROZE?`<p class="frz">${t('fz_saved')}</p>`:''}</div>`;
+ ${FROZE?`<p class="frz">${t('fz_saved')}</p>`:''}</div>`;
  // level
- const xp=totalXP(),l=level(xp);$('lvlmini').innerHTML=`<a href="#" data-go="prog" class="lvlink">${lvlBar(xp)}</a>`;
+ const xp=totalXP(),l=level(xp);$('lvlmini').innerHTML=dIn<1?'':`<a href="#" data-go="prog" class="lvlink">${lvlBar(xp)}</a>`;
  $('lvlcard').innerHTML=`<div class="card">${lvlBar(xp,true)}<div class="lvls">${LV.map(([v,nm,ic],i)=>`<span class="${i<=l.i?'on':''}"><b>${ic}</b>${nm}<small>${v} XP</small></span>`).join('')}</div><h3 class="gh">${t('lv_how')}</h3><ul class="tips">${T.lv_list[L].map(s=>`<li>${s}</li>`).join('')}</ul><p class="hint">${t('lv_fair')}</p><p class="hint">${freezeLeft()?t('fz_ok'):t('fz_used')}</p></div>`;
  if(LASTLV>=0&&l.i>LASTLV){toast(`${t('lv_up')} ${l.ico} ${l.name}!`);confetti();gc('level-'+l.i)}LASTLV=l.i;try{localStorage.setItem('bs-lvl',l.i)}catch(e){}
  // teaser: tomorrow
  const tm=dkey(dayOff(-1)),nc=chOf(tm),nl=nextLesson();
- $('teaser').innerHTML=`<div class="tease"><b>${t('tz_h')}</b><div class="tz"><span>${nc[0]} ${t('tz_ch')}</span>${nl?`<span>${nl[0]} ${t('tz_card')}: ${L?nl[2]:nl[1]}</span>`:''}<span>🔥 ${t('tz_day')} ${(full(k)?n:n+1)+1} ${t('tz_streak')}</span></div></div>`;
+ $('teaser').innerHTML='';
  // weekly report: Today on Sundays, Progress always
  const wr=weekHTML();$('weekrep2').innerHTML=wr;$('weekrep').innerHTML=d.getDay()==0?wr.replace(t('wr_h'),t('wr_sun')):'';
  renderLearn();renderArmy()}

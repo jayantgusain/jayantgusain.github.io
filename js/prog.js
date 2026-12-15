@@ -59,7 +59,7 @@ function renderHub(){const el=$('hub');if(!el||!done)return;if(!hubOn()){el.inne
  ${PH_OK?`<button type="button" class="btn alt" id="padd">${pt('add')}</button>`:''}${thumbs?`<div class="pgrid">${thumbs}</div>`:''}${cmp}</div>`;
  renderNudge()}
 function renderNudge(){const el=$('hubnudge');if(!el||!done||!PH_OK)return;const last=PH.length?PH[PH.length-1].d:null;
- const age=last?Math.floor((new Date(dkey(new Date())+'T00:00:00')-new Date(last+'T00:00:00'))/864e5):null;const show=last?age>=28:true;
+ const age=last?Math.floor((new Date(dkey(new Date())+'T00:00:00')-new Date(last+'T00:00:00'))/864e5):null;const show=last?age>=28:(window._dIn>=1);
  el.innerHTML=show?`<button type="button" class="hnudge" id="hgo"><span>${last?pt('due'):pt('due0')}</span><b>${pt('go')} ›</b></button>`:''}
 // ---- actions
 function saveDay(fn){const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false});fn(x);try{localStorage.setItem('bs-days',JSON.stringify(DAYS))}catch(e){}}

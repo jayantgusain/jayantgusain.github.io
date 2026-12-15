@@ -247,3 +247,5 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .step input:placeholder-shown{border-color:#c7c7cc}
 @media(prefers-color-scheme:dark){.step input:placeholder-shown{border-color:#636366}}
 .step input::placeholder{color:var(--sub);font-weight:600;font-size:17px}
+.inst.qhide{display:none!important}
+.btn{line-height:1.25;padding-top:15px;padding-bottom:15px;box-sizing:border-box}

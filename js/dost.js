@@ -29,7 +29,7 @@ function dostShare(text,ev){const url=location.origin&&/^https?:/.test(location.
  const me=cleanName(DS.get('bs-name',''));const link=ev=='ch-send'&&me?url+'?ch='+encodeURIComponent(me):url;const full=`${text}\n${link}\n@jayant.gusain`;
  if(navigator.share){navigator.share({text:full}).catch(()=>{});return}
  try{navigator.clipboard.writeText(full).then(()=>toast(dt('d_copied')),()=>toast(link))}catch(e){toast(link)}}
-function renderDost(){const el=$('dost');if(!el||!done)return;const c=DS.get('bs-ch',null),me=DS.get('bs-chs',null);if(c&&!c.acc){c.acc=1;DS.set('bs-ch',c);gc('ch-accept')}
+function renderDost(){const el=$('dost');if(!el||!done)return;const c=DS.get('bs-ch',null),me=DS.get('bs-chs',null);if(!c&&!me&&!(window._dIn>=2&&Object.keys(DAYS).some(k=>full(k)))){el.innerHTML='';return}if(c&&!c.acc){c.acc=1;DS.set('bs-ch',c);gc('ch-accept')}
  // an active challenge, received or sent, within 9 days
  const act=c&&daysIn(c.start)<=9?{who:c.from,start:c.start}:me&&daysIn(me.start)<=9?{who:dt('d_friend'),start:me.start}:null;
  let body='';
