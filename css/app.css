@@ -249,3 +249,15 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .step input::placeholder{color:var(--sub);font-weight:600;font-size:17px}
 .inst.qhide{display:none!important}
 .btn{line-height:1.25;padding-top:15px;padding-bottom:15px;box-sizing:border-box}
+/* Install guide: sheet can sit at the top so the arrow can point at Safari's bottom bar */
+#ish.top{align-items:flex-start}#ish.top .sb{border-radius:0 0 20px 20px;padding-top:max(12px,env(safe-area-inset-top));animation:dn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes dn{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.iarr{position:fixed;z-index:9;width:44px;height:58px;color:var(--y);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));pointer-events:none;animation:bob 1s ease-in-out infinite}
+.iarr[hidden]{display:none}.iarr svg{width:100%;height:100%}
+.iarr.tr{top:max(6px,env(safe-area-inset-top));right:14px}
+.iarr.b{bottom:max(8px,env(safe-area-inset-bottom));left:calc(50% - 22px);transform:rotate(180deg);animation-name:bobd}
+.iarr.br{bottom:max(8px,env(safe-area-inset-bottom));right:14px;transform:rotate(180deg);animation-name:bobd}
+@keyframes bob{50%{translate:0 -8px}}@keyframes bobd{50%{translate:0 8px}}
+.ish-ico{width:1.15em;height:1.15em;vertical-align:-.2em}
+#ione{margin-top:6px;font-size:18px}#ione:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.iarr{animation:none}#ish.top .sb{animation:none}}

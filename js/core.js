@@ -357,27 +357,67 @@ tips:[[
 'ज़्यादातर दिन एक जैसा नाश्ता करो। कम फैसले, कम गलतियाँ।']]});
 Object.assign(T,{in_top:['⬇ App','⬇ ऐप'],in_h:['Get it as an app','इसे ऐप की तरह रखें'],in_s:['One tap from your home screen. Free, no store.','होम स्क्रीन से एक टैप। फ्री, कोई स्टोर नहीं।'],in_b:['Install','इंस्टॉल'],
 in_t:['Add Diet Plan to your home screen','Diet Plan को होम स्क्रीन पर जोड़ें'],in_x:['Close','बंद करें'],in_ok:['Installed. Open it from your home screen 💪','इंस्टॉल हो गया। होम स्क्रीन से खोलें 💪'],
-in_ig:[['Instagram can\'t install apps. Open this page in your phone\'s browser first:','Tap <b>⋯</b> (top right).','Tap <b>Open in external browser</b> (on Android: <b>Open in Chrome</b>).','There, tap <b>⬇ App</b> again.'],['इंस्टाग्राम ऐप इंस्टॉल नहीं कर सकता। पहले यह पेज फ़ोन के ब्राउज़र में खोलें:','ऊपर दाईं ओर <b>⋯</b> दबाएँ।','<b>Open in external browser</b> दबाएँ (Android पर <b>Open in Chrome</b>)।','वहाँ फिर से <b>⬇ ऐप</b> दबाएँ।']],
-in_ios:[['Takes 10 seconds:','Tap the <b>Share</b> button <span aria-hidden="true">(square with an arrow ⬆)</span>. In Safari it\'s at the bottom, in Chrome at the top.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. Done, the app icon is on your home screen.'],['10 सेकंड लगेंगे:','<b>Share</b> बटन दबाएँ <span aria-hidden="true">(तीर वाला चौकोर ⬆)</span>। Safari में नीचे, Chrome में ऊपर।','नीचे स्क्रॉल करें और <b>Add to Home Screen</b> दबाएँ।','<b>Add</b> दबाएँ। हो गया, ऐप आइकन होम स्क्रीन पर है।']],
-in_and:[['Takes 10 seconds:','Tap the browser menu <b>⋮</b> (top right).','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b>. Done.'],['10 सेकंड लगेंगे:','ब्राउज़र मेन्यू <b>⋮</b> दबाएँ (ऊपर दाईं ओर)।','<b>Install app</b> या <b>Add to Home screen</b> दबाएँ।','<b>Install</b> दबाएँ। हो गया।']],
-in_copy:['Copy link','लिंक कॉपी करें'],in_copied:['Link copied. Paste it in Safari or Chrome.','लिंक कॉपी हो गया। Safari या Chrome में पेस्ट करें।']});
+in_igi:[['Instagram can\'t save apps. Open it in Safari, it takes 2 taps:','Tap <b>•••</b> at the top right (the arrow points to it).','Tap <b>Open in external browser</b>. Your plan comes with you and the next steps open by themselves.'],['इंस्टाग्राम ऐप सेव नहीं कर सकता। इसे Safari में खोलें, 2 टैप लगेंगे:','ऊपर दाईं ओर <b>•••</b> दबाएँ (तीर वहीं है)।','<b>Open in external browser</b> दबाएँ। आपका प्लान साथ आएगा और अगले स्टेप अपने-आप खुलेंगे।']],
+in_iga:[['Open it in Chrome to install, 2 taps:','Tap <b>⋮</b> at the top right (the arrow points to it).','Tap <b>Open in Chrome</b>. Your plan comes with you.'],['इंस्टॉल के लिए Chrome में खोलें, 2 टैप:','ऊपर दाईं ओर <b>⋮</b> दबाएँ (तीर वहीं है)।','<b>Open in Chrome</b> दबाएँ। आपका प्लान साथ आएगा।']],
+in_ios:[['3 taps, 10 seconds:','Tap <b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of the screen (the arrow points to it).','Scroll down a little and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. The app is on your home screen.'],['3 टैप, 10 सेकंड:','नीचे <b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> दबाएँ (तीर वहीं है)।','थोड़ा नीचे स्क्रॉल करें, <b>Add to Home Screen</b> दबाएँ।','<b>Add</b> दबाएँ। ऐप होम स्क्रीन पर है।']],
+in_ios26:[['4 taps, 10 seconds:','Tap <b>•••</b> at the bottom right, next to the address bar (the arrow points to it).','Tap <b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>.','Scroll down a little and tap <b>Add to Home Screen</b>.','Keep <b>Open as Web App</b> on and tap <b>Add</b>.'],['4 टैप, 10 सेकंड:','नीचे दाईं ओर, एड्रेस बार के पास <b>•••</b> दबाएँ (तीर वहीं है)।','<b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> दबाएँ।','थोड़ा नीचे स्क्रॉल करें, <b>Add to Home Screen</b> दबाएँ।','<b>Open as Web App</b> चालू रखें और <b>Add</b> दबाएँ।']],
+in_iost:[['3 taps, 10 seconds:','Tap <b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the top right (the arrow points to it).','Tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. The app is on your home screen.'],['3 टैप, 10 सेकंड:','ऊपर दाईं ओर <b>Share</b> <svg class="ish-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> दबाएँ (तीर वहीं है)।','<b>Add to Home Screen</b> दबाएँ।','<b>Add</b> दबाएँ। ऐप होम स्क्रीन पर है।']],
+in_and:[['Takes 10 seconds:','Tap the browser menu <b>⋮</b> at the top right (the arrow points to it).','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b>. Done.'],['10 सेकंड लगेंगे:','ऊपर दाईं ओर ब्राउज़र मेन्यू <b>⋮</b> दबाएँ (तीर वहीं है)।','<b>Install app</b> या <b>Add to Home screen</b> दबाएँ।','<b>Install</b> दबाएँ। हो गया।']],
+in_go:['Install the app','ऐप इंस्टॉल करें'],in_one:['One tap and it\'s on your home screen. Free, no store, no sign-up.','एक टैप और यह होम स्क्रीन पर। फ्री, कोई स्टोर नहीं, कोई साइन-अप नहीं।'],in_wait:['Getting it ready…','तैयार हो रहा है…'],in_open:['Opening Chrome…','Chrome खुल रहा है…'],
+in_copy:['Copy link','लिंक कॉपी करें'],in_copied:['Link copied. Open Safari or Chrome and paste it in the address bar.','लिंक कॉपी हो गया। Safari या Chrome में पेस्ट करें।']});
 // Install as app: Android gets the real install prompt; iPhone and Instagram get short steps
 const INST={ev:null,ua:navigator.userAgent||'',
  app(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}},
  ig(){return /Instagram|FBAN|FBAV|FB_IAB/.test(this.ua)},ios(){return /iPhone|iPad|iPod/.test(this.ua)||(/Macintosh/.test(this.ua)&&navigator.maxTouchPoints>1)},
+ pad(){return /iPad/.test(this.ua)||(/Macintosh/.test(this.ua)&&navigator.maxTouchPoints>1)},and(){return /Android/.test(this.ua)},
  site(){return /(^|\.)github\.io$|^localhost$/.test(location.hostname)},
  show(){return this.site()&&!this.app()},
  top(){const b=$('inst');b.hidden=!this.show();b.textContent=t('in_top')},
- async go(){gc('install-tap');if(this.ev&&!this.ig()){const e=this.ev;this.ev=null;try{e.prompt();const c=await e.userChoice;gc('install-'+(c&&c.outcome||'unknown'))}catch(x){}return}
-  const steps=this.ig()?T.in_ig[L]:this.ios()?T.in_ios[L]:T.in_and[L];
-  $('ishh').textContent=t('in_t');
-  $('ishb').innerHTML=`<div class="ihero"><img src="icon6-180.png" alt=""><p class="hint" style="margin:0">${steps[0]}</p></div><ol class="isteps">${steps.slice(1).map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`+(this.ig()?`<button class="btn" id="icopy" type="button">${t('in_copy')}</button><p class="fine" id="icmsg"></p>`:'');
-  $('ishx').textContent=t('in_x');$('ish').hidden=false}};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e});
-addEventListener('appinstalled',()=>{gc('install-done');$('inst').hidden=true;$('ish').hidden=true});
+ // The user's saved answers ride along in the link, so nothing is lost when they hop from Instagram to Chrome/Safari
+ // (each browser keeps its own storage). keep.js reads it back on the other side, only into an empty app.
+ pack(){try{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('bs-'))d[k]=localStorage.getItem(k)}
+  if(!d['bs-calc2'])return'';const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  let v=enc(d);if(v.length>12000){const c={};['bs-v','bs-calc2','bs-done','bs-days','bs-log','bs-best','bs-frz'].forEach(k=>{if(d[k]!=null)c[k]=d[k]});v=enc(c)}return v.length>12000?'':v}catch(e){return''}},
+ link(i=1){const v=this.pack();return'https://jayantgusain.github.io/'+(i?'?inst=1':'')+(v?'#jg='+v:'')},
+ arrow(pos){let a=$('iarr');if(!a){a=document.createElement('div');a.id='iarr';a.setAttribute('aria-hidden','true');a.innerHTML='<svg viewBox="0 0 48 64"><path d="M24 60V8M8 24 24 6l16 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.body.appendChild(a)}
+  a.className='iarr '+pos;a.hidden=!pos},
+ close(){$('ish').hidden=true;$('ish').classList.remove('top');this.arrow('');clearTimeout(this._w);if(/jg=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}},
+ sheet(steps,o={}){$('ishh').textContent=t('in_t');
+  $('ishb').innerHTML=`<div class="ihero"><img src="icon6-180.png" alt=""><p class="hint" style="margin:0">${steps[0]}</p></div><ol class="isteps">${steps.slice(1).map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`+(o.copy?`<button class="btn alt" id="icopy" type="button">${t('in_copy')}</button><p class="fine" id="icmsg"></p>`:'');
+  $('ishx').textContent=t('in_x');$('ish').classList.toggle('top',!!o.top);$('ish').hidden=false;this.arrow(o.arrow||'')},
+ // Android: one big button that calls the browser's own install prompt; waits a few seconds for it to become available
+ one(){$('ishh').textContent=t('in_h');const ready=!!this.ev;
+  $('ishb').innerHTML=`<div class="ihero"><img src="icon6-180.png" alt=""><p class="hint" style="margin:0">${t('in_one')}</p></div><button class="btn" id="ione" type="button"${ready?'':' disabled aria-disabled="true"'}>${t(ready?'in_go':'in_wait')}</button>`;
+  $('ishx').textContent=t('in_x');$('ish').classList.remove('top');$('ish').hidden=false;this.arrow('');
+  clearTimeout(this._w);if(!ready)this._w=setTimeout(()=>{if(!this.ev&&!$('ish').hidden&&$('ione'))this.sheet(T.in_and[L],{arrow:'tr'})},4000)},
+ async prompt(){const e=this.ev;if(!e)return false;this.ev=null;this.close();try{e.prompt();const c=await e.userChoice;gc('install-'+(c&&c.outcome||'unknown'))}catch(x){}return true},
+ guide(){if(this.ios()){const crios=/CriOS|FxiOS|EdgiOS/.test(this.ua),v=+((this.ua.match(/Version\/(\d+)/)||[])[1]||0);
+   // Point the address at the data link, so an icon added from here opens with the plan already in it
+   try{history.replaceState(null,'',this.link(0).replace('https://jayantgusain.github.io',''))}catch(e){}
+   if(crios||this.pad())return this.sheet(T.in_iost[L],{arrow:'tr'});
+   return v>=26?this.sheet(T.in_ios26[L],{arrow:'br',top:true}):this.sheet(T.in_ios[L],{arrow:'b',top:true})}
+  if(this.ev)return this.one();if(this.and())return this.one();return this.sheet(T.in_and[L],{arrow:'tr'})},
+ async go(){gc('install-tap');if(this.app())return;
+  if(!this.ig()){if(this.ev)return this.prompt();return this.guide()}
+  if(this.and()){// Instagram/Facebook on Android: jump straight to Chrome, which opens the install button by itself
+   gc('install-tochrome');const l=this.link(),u=l.replace('https://','').replace('#jg=','&jg=');
+   $('ishh').textContent=t('in_open');$('ishb').innerHTML='';$('ishx').textContent=t('in_x');$('ish').hidden=false;
+   location.href=`intent://${u}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(l)};end`;
+   clearTimeout(this._w);this._w=setTimeout(()=>{if(document.visibilityState=='visible')this.sheet(T.in_iga[L],{arrow:'tr',copy:true})},1600);return}
+  // Instagram on iPhone: Apple lets no page leave Instagram by itself, so point at the ••• button
+  try{history.replaceState(null,'',this.link().replace('https://jayantgusain.github.io',''))}catch(e){}
+  this.sheet(T.in_igi[L],{arrow:'tr',copy:true})},
+ auto(){// Arrived from Instagram with ?inst=1: open the next step straight away
+  let q;try{q=new URLSearchParams(location.search)}catch(e){return}if(q.get('inst')!='1')return;
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  if(this.app()||this.ig()||!this.site())return;setTimeout(()=>{gc('install-arrived');this.guide()},600)}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;const b=$('ione');if(b&&!$('ish').hidden){b.disabled=false;b.removeAttribute('aria-disabled');b.textContent=t('in_go');clearTimeout(INST._w)}});
+addEventListener('appinstalled',()=>{gc('install-done');$('inst').hidden=true;INST.close()});
 $('inst').addEventListener('click',()=>INST.go());
-document.addEventListener('click',e=>{if(e.target.closest('.instgo'))INST.go();if(e.target.id=='icopy'){const u='https://jayantgusain.github.io/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>$('icmsg').textContent=t('in_copied')).catch(()=>$('icmsg').textContent=u)}});
-$('ishx').addEventListener('click',()=>$('ish').hidden=true);$('ish').addEventListener('click',e=>{if(e.target.id=='ish')$('ish').hidden=true});
+document.addEventListener('click',e=>{if(e.target.closest('.instgo'))INST.go();if(e.target.id=='ione')INST.prompt();
+ if(e.target.id=='icopy'){const u=INST.link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>$('icmsg').textContent=t('in_copied')).catch(()=>$('icmsg').textContent=u)}});
+$('ishx').addEventListener('click',()=>INST.close());$('ish').addEventListener('click',e=>{if(e.target.id=='ish')INST.close()});
+INST.auto();
 const RET=done;let HELLO=Math.floor(Math.random()*3);
 function wtrend(){const pts=[];for(let i=13;i>=0;i--){const x=DAYS[dkey(dayOff(i))];pts.push(x&&+x.kg>0?+x.kg:null)}
  const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};const n7=pts.slice(7).filter(x=>x!=null).length;

@@ -3,6 +3,13 @@
 // 1) a daily copy of the app's saved data in IndexedDB, put back automatically if the browser's quick storage
 //    (localStorage) is emptied on its own;
 // Runs before core.js so a restore happens before the app reads its data.
+// 0) answers carried over in the link (#jg=… or ?jg=…) when someone hops from Instagram's browser to Chrome/Safari,
+//    or opens the home-screen icon for the first time. Only fills an empty app; never overwrites.
+(function(){try{const h=location.hash.match(/[#&]jg=([A-Za-z0-9_-]+)/),q=new URLSearchParams(location.search),v=(h&&h[1])||q.get('jg');if(!v)return;
+ const has=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ if(!has('bs-calc2')&&!has('bs-days')){const d=JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g,'+').replace(/_/g,'/')))));
+  if(d&&typeof d=='object'&&typeof d['bs-calc2']=='string')for(const [k,x] of Object.entries(d))if(/^bs-[a-z0-9-]+$/.test(k)&&typeof x=='string')localStorage.setItem(k,x);window._jgIn=1}
+ q.delete('jg');const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch(e){}})();
 (function(){
  const open=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('jg-keep',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
  const get=db=>new Promise(ok=>{try{const q=db.transaction('s').objectStore('s').get('last');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch(e){ok(null)}});
