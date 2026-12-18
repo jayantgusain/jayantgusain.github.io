@@ -302,3 +302,22 @@ body:has(.sheet:not([hidden])) .toast{top:max(70px,env(safe-area-inset-top));bot
 #more{margin-top:8px}
 #rcoach[hidden],#streak[hidden],#today[hidden]{display:none!important}
 details.fadded{margin-top:12px}details.fadded summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--sub);padding:10px 2px;border-top:.5px solid var(--sep)}details.fadded summary::-webkit-details-marker{display:none}details.fadded summary b{color:var(--ink);font-weight:600}details.fadded[open] summary span:last-child{transform:rotate(90deg)}
+
+/* macro bars + how-much sheet (v27) */
+.fsum .fp .mrow{margin:0 0 7px}.fsum .fp .mrow span{display:block;font-size:13px;color:var(--sub)}.fsum .fp .mrow span b{color:var(--ink);font-weight:700}
+.fsum .fp .mrow .gb{height:7px;border-radius:99px;background:var(--card2);margin:3px 0 0;overflow:hidden}.fsum .fp .mrow .gb i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mp .gb i,.qm i.mp{background:var(--y)}.mc .gb i,.qm i.mc{background:#0a84ff}.mf .gb i,.qm i.mf{background:#ff6b4a}
+.fsum .fp>small{display:block;margin-top:2px}
+button.frow.fedit{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:48px}.fchev{color:var(--sub);font-size:22px;flex:none}
+.qback{align-self:flex-start;padding:4px 0;font-size:16px}
+.qsub{margin:0;color:var(--sub);font-size:14px}.qsub b{color:var(--ink);font-weight:700}
+.qq{margin:6px 0 0;font-weight:700;font-size:17px}
+.qopts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.qopt{min-height:52px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer}.qopt[aria-pressed=true]{background:var(--y);color:#000}
+.qg input{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
+.qtot{background:var(--card);border-radius:16px;padding:14px 16px}.qtot>b{font-size:30px;font-weight:800}.qtot>b span{font-size:15px;color:var(--sub);font-weight:600}
+.qm{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14px;color:var(--sub)}.qm b{color:var(--ink)}.qm i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.qtot small{display:block;color:var(--sub);font-size:12px;margin-top:6px}
+.fform .btn.qdel{margin:0;background:none;color:light-dark(#d70015,#ff6961);border:1px solid var(--sep)}
+@media(max-width:340px){.qopt{font-size:17px;min-height:48px}.fh{gap:12px}.fring{width:96px;height:96px}}
+.fchips[hidden],.fsearch[hidden]{display:none!important}
