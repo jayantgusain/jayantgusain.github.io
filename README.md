@@ -1,4 +1,4 @@
-# Jayant Gusain · Free diet calculator
+# Khuraak · Free desi diet plan by Jayant Gusain
 
 Live at https://jayantgusain.github.io (GitHub Pages: every push to `main` goes live in about a minute).
 

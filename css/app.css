@@ -261,3 +261,4 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ish-ico{width:1.15em;height:1.15em;vertical-align:-.2em}
 #ione{margin-top:6px;font-size:18px}#ione:disabled{opacity:.6}
 @media(prefers-reduced-motion:reduce){.iarr{animation:none}#ish.top .sb{animation:none}}
+.brand{margin:14px 0 -6px;font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--sub)}

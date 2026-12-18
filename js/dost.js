@@ -10,7 +10,7 @@ const DT={
  d_vs:['You vs','आप बनाम'],d_day:['Day','दिन'],d_of:['of 7','/ 7'],d_you:['Your full days','आपके पूरे दिन'],
  d_score:['Send my score','अपना स्कोर भेजो'],d_more:['Challenge someone else','किसी और को चैलेंज करो'],
  d_win:['7 days done! Send your final score and see who buys the shake 🥤','7 दिन पूरे! फ़ाइनल स्कोर भेजो, देखो शेक कौन पिलाएगा 🥤'],
- d_ban:['challenged you: 7 days on Jayant’s diet plan. Make your plan in 30 seconds to accept.','ने आपको चैलेंज किया है: जयंत के डाइट प्लान पर 7 दिन। 30 सेकंड में प्लान बनाओ और चैलेंज लो।'],
+ d_ban:['challenged you: 7 days on Khuraak, Jayant’s diet plan. Make your plan in 30 seconds to accept.','ने आपको चैलेंज किया है: Khuraak (जयंत का डाइट प्लान) पर 7 दिन। 30 सेकंड में प्लान बनाओ और चैलेंज लो।'],
  d_friend:['your dost','आपका दोस्त'],d_sent:['Challenge sent','चैलेंज भेजा'],
  d_msg:['I challenge you: 7 days on this free desi diet plan. Whoever ticks more full days wins, loser buys the protein shake 💪','मेरा चैलेंज: इस फ्री देसी डाइट प्लान पर 7 दिन। जो ज़्यादा पूरे दिन टिक करे वो जीता, हारने वाला प्रोटीन शेक पिलाएगा 💪'],
  d_smsg:['Dost challenge, day','दोस्त चैलेंज, दिन'],d_sdays:['full days so far. Your turn','पूरे दिन अब तक। तुम्हारी बारी']};
