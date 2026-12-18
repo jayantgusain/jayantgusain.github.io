@@ -270,7 +270,7 @@ function realBurn(p){if(typeof planEaten!='function'||typeof logEaten!='function
  const slope=wts.reduce((a,x)=>a+(x[0]-mx)*(x[1]-my),0)/wts.reduce((a,x)=>a+(x[0]-mx)**2,0);
  const eat=days.reduce((a,x)=>a+x,0)/days.length,est=Math.round((eat-slope*7700)/10)*10;
  if(!(est>=1200&&est<=5000))return null;return{est,eat:Math.round(eat),n:days.length,wk:slope*7}}
-function renderBurn(p){const el=$('burn');if(!el)return;const b=realBurn(p);
+function renderBurn(p){const el=$('rburn');if(!el)return;const b=realBurn(p);
  if(!b){el.innerHTML=`<div class="burn"><b>${['Your real burn','आपकी असली बर्न'][L]}</b><p class="hint" style="margin:4px 0 0">${['Log your food and weight for 2 weeks (10+ full days, after your first week). Then the app works out how much YOU really burn and fixes your target. Paid apps charge for this.','2 हफ़्ते खाना और वज़न लिखें (पहले हफ़्ते के बाद 10+ पूरे दिन)। फिर ऐप बताएगा आप असल में कितना बर्न करते हैं और टारगेट ठीक करेगा। पेड ऐप इसके पैसे लेते हैं।'][L]}</p></div>`;return}
  const cut=S.goal=='cut'||S.goal=='recomp',gain=S.goal=='gain'||S.goal=='bulk',dly=p.wk*7700/7;
  const want=Math.round((cut?b.est-dly:gain?b.est+dly:b.est)/50)*50;let dl=Math.max(-300,Math.min(300,want-p.kcal));if(Math.abs(dl)<100)dl=0;
