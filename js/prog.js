@@ -5,7 +5,7 @@ if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRec
 const PT={
  h:['Progress hub','प्रोग्रेस हब'],s:['The scale alone lies when you lose fat and build muscle together. Track waist, lifts and photos too.','फ़ैट घटे और मसल बने, तो सिर्फ़ वज़न धोखा देता है। कमर, लिफ़्ट और फ़ोटो भी ट्रैक करें।'],
  waist:['Waist','कमर'],waist_s:['At the belly button, relaxed, once a week','नाभि पर, पेट ढीला, हफ़्ते में एक बार'],cm:['cm','cm'],save:['Save','सेव'],
- lifts:['Strength','ताकत'],lifts_s:['Your best set today. We estimate your 1-rep max so different reps compare fairly.','आज का सबसे भारी सेट। अलग रेप्स की तुलना के लिए 1-रेप मैक्स का अंदाज़ा लगाते हैं।'],
+ lifts:['Strength','ताकत'],lifts_s:['Your heaviest set today: the weight and how many reps. Going up over the weeks = you are keeping your muscle.','आज का सबसे भारी सेट: वज़न और कितने रेप्स। हफ़्तों में बढ़े = मसल बची है।'],
  kg:['kg','kg'],reps:['reps','रेप्स'],b:['Bench press','बेंच प्रेस'],q:['Squat','स्क्वाट'],d:['Deadlift','डेडलिफ़्ट'],
  since:['since','से'],first:['First entry saved. Next one shows your change.','पहली एंट्री सेव। अगली बार बदलाव दिखेगा।'],est:['est. max','अनुमानित मैक्स'],
  photos:['Photos','फ़ोटो'],photos_s:['Same spot, same light, every 2-4 weeks. Photos never leave this phone and aren’t in the backup file.','हर 2-4 हफ़्ते, वही जगह, वही रोशनी। फ़ोटो इस फ़ोन से बाहर नहीं जातीं और बैकअप फ़ाइल में नहीं होतीं।'],
@@ -44,7 +44,7 @@ async function shrink(file){const bmp=await createImageBitmap(file);const sc=Mat
  return new Promise(ok=>c.toBlob(b=>ok({blob:b,w:c.width,h:c.height}),'image/jpeg',.85))}
 // ---- render
 function renderHub(){const el=$('hub');if(!el||!done)return;if(!hubOn()){el.innerHTML='';const n=$('hubnudge');if(n)n.innerHTML='';return}const w=waistHist(),today=DAYS[dkey(new Date())]||{};
- const liftRows=LIFTS.map(l=>{const h=liftHist(l),last=h.length?h[h.length-1][1]:null;return`<details class="hl"${h.length?' open':''}><summary><b>${pt(l)}</b>${last?`<span>${Math.round(last)} kg ${pt('est')}</span>`:''}</summary>${spark(h,'kg',false)}
+ const liftRows=LIFTS.map(l=>{const h=liftHist(l),last=h.length?h[h.length-1][1]:null;return`<details class="hl"${h.length?' open':''}><summary><b>${pt(l)}</b>${lastOf(l)?`<span>${setT(lastOf(l)[0],lastOf(l)[1])}</span>`:''}</summary>${spark(h,'kg',false)}
   <div class="hin"><input id="lk_${l}" type="number" inputmode="decimal" min="1" max="400" step="0.5" placeholder="${pt('kg')}" aria-label="${pt(l)} ${pt('kg')}"><input id="lr_${l}" type="number" inputmode="numeric" min="1" max="30" placeholder="${pt('reps')}" aria-label="${pt(l)} ${pt('reps')}"><button type="button" class="hsave" data-hl="${l}">${pt('save')}</button></div></details>`}).join('');
  const thumbs=PH.map(p=>`<div class="pth${p.d==CMP[1]||p.d==CMP[0]?' on':''}"><button type="button" class="pimg" data-pv="${p.d}" aria-label="${fmtD(p.d)}"><img src="${PURL[p.d]}" alt=""><span>${fmtD(p.d)}</span></button><button type="button" class="px" data-pd="${p.d}" aria-label="${pt('del')}: ${fmtD(p.d)}">✕</button></div>`).join('');
  const opts=sel=>PH.map(p=>`<option value="${p.d}"${p.d==sel?' selected':''}>${fmtD(p.d)}</option>`).join('');
@@ -61,21 +61,28 @@ function renderHub(){const el=$('hub');if(!el||!done)return;if(!hubOn()){el.inne
 // ---- "Your body" tiles on Today (like the iPhone Health summary): waist, photos, strength are always one tap away
 const BT={h:['Your body','आपकी बॉडी'],add:['Add','जोड़ें'],due:['This week','इस हफ़्ते'],ago:['# days ago','# दिन पहले'],tod:['Today','आज'],
  ph0:['Day 1 photo','पहली फ़ोटो'],take:['📸 Take today’s photo','📸 आज की फ़ोटो लें'],all:['Compare before / after ›','पहले / बाद तुलना करें ›'],
- nph:['# photos','# फ़ोटो'],nph1:['1 photo','1 फ़ोटो'],best:['Best','बेस्ट'],x:['Done','हो गया'],saved:['Saved ✓','सेव ✓']};
+ nph:['# photos','# फ़ोटो'],yd:['Yesterday','कल'],wt:['Weight','वज़न'],tap:['tap to add today','आज का जोड़ें'],start:['Start weight · tap to add','शुरुआत · आज का जोड़ें'],wsub:['Once a week','हफ़्ते में एक बार'],lsub:['Your gym lifts','जिम की लिफ़्ट'],wnote:['Same time daily: morning, after toilet, before food. Only the weekly average matters.','रोज़ एक ही समय: सुबह, टॉयलेट के बाद, खाने से पहले। सिर्फ़ हफ़्ते का औसत मायने रखता है।'],last:['Last','पिछला'],nph1:['1 photo','1 फ़ोटो'],best:['Best','बेस्ट'],x:['Done','हो गया'],saved:['Saved ✓','सेव ✓']};
 const bt=k=>BT[k][L];
-const agoT=k=>{const n=Math.round((new Date(dkey(new Date())+'T00:00:00')-new Date(k+'T00:00:00'))/864e5);return n<=0?bt('tod'):bt('ago').replace('#',n)};
+const agoT=k=>{const n=Math.round((new Date(dkey(new Date())+'T00:00:00')-new Date(k+'T00:00:00'))/864e5);return n<=0?bt('tod'):n==1?bt('yd'):bt('ago').replace('#',n)};
 const agoN=k=>Math.round((new Date(dkey(new Date())+'T00:00:00')-new Date(k+'T00:00:00'))/864e5);
-function renderNudge(){const el=$('hubnudge');if(!el||!done||!hubOn())return;const w=waistHist(),lw=w.length?w[w.length-1]:null,lp=PH.length?PH[PH.length-1]:null;
- let best=null;for(const l of LIFTS){const h=liftHist(l);if(h.length){const m=h.reduce((a,x)=>x[1]>a[1]?x:a,h[0]);if(!best||m[1]>best[1])best=[l,m[1],h[h.length-1][0]]}}
+// last logged set of any lift, e.g. ['b',60,8,'2026-12-18']
+function lastSet(){const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const lf=DAYS[k].lf;if(lf)for(const l of LIFTS)if(lf[l])return[l,+lf[l][0],+lf[l][1],k]}return null}
+const setT=(kg,r)=>`${+kg} kg × ${r}`;
+function lastKgD(){const ks=Object.keys(DAYS).sort().reverse();for(const k of ks)if(+DAYS[k].kg>0)return[+DAYS[k].kg,k];return null}
+function renderNudge(){const el=$('hubnudge');if(!el||!done||!hubOn())return;const w=waistHist(),lw=w.length?w[w.length-1]:null,lp=PH.length?PH[PH.length-1]:null,ls=lastSet(),kw=lastKgD();
  const tile=(id,ic,name,val,sub,due,img)=>`<button type="button" class="btile${due?' due':''}" data-bt="${id}"><span class="bti">${img?`<img src="${img}" alt="">`:ic}</span><span class="btn2">${name}${due?` <i>${bt('due')}</i>`:''}</span><b>${val}</b><small>${sub}</small></button>`;
+ const wToday=kw&&agoN(kw[1])<=0;
  el.innerHTML=`<div class="body"><h2>${bt('h')}</h2><div class="btiles">`+
-  tile('waist','📏',pt('waist'),lw?`${lw[1]} cm`:bt('add'),lw?agoT(lw[0]):pt('waist_s').split(',')[0],lw?agoN(lw[0])>=7:false)+
+  tile('weight','⚖️',bt('wt'),kw?`${kw[0]} kg`:`${+S.kg} kg`,wToday?bt('tod')+' ✓':kw?`${agoT(kw[1])} · ${bt('tap')}`:bt('start'),false)+
+  tile('waist','📏',pt('waist'),lw?`${lw[1]} cm`:bt('add'),lw?agoT(lw[0]):bt('wsub'),lw?agoN(lw[0])>=7:false)+
   (PH_OK?tile('photo','📸',pt('photos'),lp?(PH.length==1?bt('nph1'):bt('nph').replace('#',PH.length)):bt('add'),lp?agoT(lp.d):bt('ph0'),lp?agoN(lp.d)>=14:false,lp?PURL[lp.d]:''):'')+
-  tile('lift','🏋️',pt('lifts'),best?`${Math.round(best[1])} kg`:bt('add'),best?`${pt(best[0])} · ${pt('est')}`:`${pt('b')}, ${pt('q')}, ${pt('d')}`,false)+
+  tile('lift','🏋️',pt('lifts'),ls?setT(ls[1],ls[2]):bt('add'),ls?`${pt(ls[0])} · ${agoT(ls[3])}`:bt('lsub'),false)+
   `</div></div>`}
+function lastOf(l){const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const x=DAYS[k].lf;if(x&&x[l])return[+x[l][0],+x[l][1],k]}return null}
 function bSheet(kind){const w=waistHist(),today=DAYS[dkey(new Date())]||{};let h='',b='';
- if(kind=='waist'){h=pt('waist');b=`<p class="hint" style="margin-top:0">${pt('waist_s')}</p>${spark(w,'cm',S.goal!='gain')}<div class="hin"><input id="bw" type="number" inputmode="decimal" min="40" max="200" step="0.5" placeholder="${pt('cm')}" aria-label="${pt('waist')} cm" value="${+today.waist>0?today.waist:''}"><button type="button" class="hsave" id="bwsave">${pt('save')}</button></div>`}
- else if(kind=='lift'){h=pt('lifts');b=`<p class="hint" style="margin-top:0">${pt('lifts_s')}</p>`+LIFTS.map(l=>{const hh=liftHist(l),last=hh.length?hh[hh.length-1][1]:null;return`<div class="blift"><p><b>${pt(l)}</b>${last?` <small>${Math.round(last)} kg ${pt('est')}</small>`:''}</p><div class="hin"><input id="sk_${l}" type="number" inputmode="decimal" min="1" max="400" step="0.5" placeholder="${pt('kg')}" aria-label="${pt(l)} ${pt('kg')}"><input id="sr_${l}" type="number" inputmode="numeric" min="1" max="30" placeholder="${pt('reps')}" aria-label="${pt(l)} ${pt('reps')}"><button type="button" class="hsave" data-sl="${l}">${pt('save')}</button></div></div>`}).join('')}
+ if(kind=='weight'){h=bt('wt');const e=today;b=`<p class="hint" style="margin-top:0">${bt('wnote')}</p><div class="hin"><input id="tw" type="number" inputmode="decimal" min="35" max="200" step="0.1" placeholder="kg" aria-label="${bt('wt')} kg" value="${+e.kg>0?e.kg:''}"><button type="button" class="hsave" id="twb">${pt('save')}</button></div>${typeof trendHTML=='function'?trendHTML():''}`}
+ else if(kind=='waist'){h=pt('waist');b=`<p class="hint" style="margin-top:0">${pt('waist_s')}</p>${spark(w,'cm',S.goal!='gain')}<div class="hin"><input id="bw" type="number" inputmode="decimal" min="40" max="200" step="0.5" placeholder="${pt('cm')}" aria-label="${pt('waist')} cm" value="${+today.waist>0?today.waist:''}"><button type="button" class="hsave" id="bwsave">${pt('save')}</button></div>`}
+ else if(kind=='lift'){h=pt('lifts');b=`<p class="hint" style="margin-top:0">${pt('lifts_s')}</p>`+LIFTS.map(l=>{const hh=liftHist(l),last=hh.length?hh[hh.length-1][1]:null;const ls=lastOf(l);return`<div class="blift"><p><b>${pt(l)}</b>${ls?` <small>${bt('last')}: ${setT(ls[0],ls[1])} · ${fmtD(ls[2])}</small>`:''}</p><div class="hin"><input id="sk_${l}" type="number" inputmode="decimal" min="1" max="400" step="0.5" placeholder="${pt('kg')}" aria-label="${pt(l)} ${pt('kg')}"><input id="sr_${l}" type="number" inputmode="numeric" min="1" max="30" placeholder="${pt('reps')}" aria-label="${pt(l)} ${pt('reps')}"><button type="button" class="hsave" data-sl="${l}">${pt('save')}</button></div></div>`}).join('')}
  else{h=pt('photos');const lp=PH.length?PH[PH.length-1]:null;b=`<p class="hint" style="margin-top:0">${pt('photos_s')}</p>${lp?`<div class="bphoto"><img src="${PURL[lp.d]}" alt="${fmtD(lp.d)}"><span>${fmtD(lp.d)}</span></div>`:''}<button type="button" class="btn" id="bpadd">${bt('take')}</button>${PH.length?`<button type="button" class="btn alt" id="bpall" style="margin-top:8px">${bt('all')}</button>`:''}`}
  $('bshh').textContent=h;$('bshb').innerHTML=b;$('bshx').textContent=bt('x');$('bsh').hidden=false;gc('body-open/'+kind)}
 const bClose=()=>{$('bsh').hidden=true};
@@ -84,7 +91,7 @@ document.addEventListener('click',e=>{const t=e.target,tl=t.closest&&t.closest('
  if(t.id=='bwsave'){const v=parseFloat($('bw').value);if(!(v>=40&&v<=200)){toast(pt('bad'));return}saveDay(x=>x.waist=+v.toFixed(1));gc('waist-log');toast(bt('saved'));bClose();renderHub();return}
  if(t.dataset&&t.dataset.sl){const l=t.dataset.sl,kg=parseFloat($('sk_'+l).value),r=parseInt($('sr_'+l).value,10);if(!(kg>=1&&kg<=400&&r>=1&&r<=30)){toast(pt('bad'));return}
   const before=liftHist(l).reduce((m,x)=>Math.max(m,x[1]),0);saveDay(x=>{x.lf=x.lf||{};const o=x.lf[l];if(!o||e1rm(kg,r)>e1rm(+o[0],+o[1]))x.lf[l]=[kg,r]});gc('lift-log');
-  if(before&&e1rm(kg,r)>before){toast('🏆 PR! '+pt(l)+' '+Math.round(e1rm(kg,r))+' kg',true);try{confetti()}catch(z){}}else toast(bt('saved'));renderHub();bSheet('lift');return}
+  if(before&&e1rm(kg,r)>before){toast('🏆 PR! '+pt(l)+' '+setT(kg,r),true);try{confetti()}catch(z){}}else toast(bt('saved'));renderHub();bSheet('lift');return}
  if(t.id=='bpadd'){bClose();$('pcam').click();return}
  if(t.id=='bpall'){bClose();document.querySelector('[data-tab=prog]')?.click();setTimeout(()=>$('hub')?.querySelector('.pgrid,#padd')?.scrollIntoView({behavior:'smooth',block:'center'}),80);return}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('bsh').hidden)bClose()});
@@ -93,7 +100,7 @@ function saveDay(fn){const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false}
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset&&t.dataset.hw){const v=parseFloat($('hw').value);if(!(v>=40&&v<=200)){toast(pt('bad'));return}saveDay(x=>x.waist=+v.toFixed(1));gc('waist-log');try{navigator.vibrate&&navigator.vibrate(8)}catch(z){}renderHub();return}
  if(t.dataset&&t.dataset.hl){const l=t.dataset.hl,kg=parseFloat($('lk_'+l).value),r=parseInt($('lr_'+l).value,10);if(!(kg>=1&&kg<=400&&r>=1&&r<=30)){toast(pt('bad'));return}
-  const before=liftHist(l).reduce((m,x)=>Math.max(m,x[1]),0);saveDay(x=>{x.lf=x.lf||{};const o=x.lf[l];if(!o||e1rm(kg,r)>e1rm(+o[0],+o[1]))x.lf[l]=[kg,r]});gc('lift-log');if(before&&e1rm(kg,r)>before){toast('🏆 PR! '+pt(l)+' '+Math.round(e1rm(kg,r))+' kg',true);try{confetti()}catch(z){}}renderHub();return}
+  const before=liftHist(l).reduce((m,x)=>Math.max(m,x[1]),0);saveDay(x=>{x.lf=x.lf||{};const o=x.lf[l];if(!o||e1rm(kg,r)>e1rm(+o[0],+o[1]))x.lf[l]=[kg,r]});gc('lift-log');if(before&&e1rm(kg,r)>before){toast('🏆 PR! '+pt(l)+' '+setT(kg,r),true);try{confetti()}catch(z){}}renderHub();return}
  if(t.id=='padd'){$('pcam').click();return}
  if(t.closest&&t.closest('#hgo')){document.querySelector('[data-tab=prog]')?.click();setTimeout(()=>$('hub')?.scrollIntoView({behavior:'smooth'}),80);return}
  const th=t.closest&&t.closest('[data-pd]');if(th){confirmDel(th.dataset.pd);return}

@@ -273,13 +273,23 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .burn{margin-top:14px;padding:14px;border-radius:16px;background:var(--card)}.burn .btn{margin-top:10px}.burn .fine{margin:8px 0 0}
 /* "Your body" tiles on Today, iPhone Health style */
 .body h2{margin:18px 2px 8px}
-.btiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:12px 10px;font:inherit;cursor:pointer;min-height:118px}
+.btiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:12px 10px;font:inherit;cursor:pointer;min-height:112px;-webkit-tap-highlight-color:transparent}
 .btile .bti{font-size:22px;line-height:1;height:30px;display:flex;align-items:center}.btile .bti img{width:30px;height:30px;border-radius:8px;object-fit:cover}
 .btile .btn2{font-size:13px;font-weight:600;color:var(--sub)}.btile .btn2 i{font-style:normal;display:inline-block;background:var(--y);color:#000;border-radius:999px;padding:0 6px;font-size:11px;font-weight:700}
 .btile b{font-size:20px;line-height:1.2;margin-top:auto}.btile small{font-size:12px;color:var(--sub);line-height:1.25}
 .btile:active{transform:scale(.97)}.btile.due{box-shadow:inset 0 0 0 2px var(--y)}
-@media(max-width:350px){.btiles{grid-template-columns:1fr 1fr}}
 .blift{margin:10px 0 4px}.blift p{margin:0 0 6px}.blift small{color:var(--sub)}
 .bphoto{position:relative;margin:4px 0 10px}.bphoto img{width:100%;max-height:40vh;object-fit:cover;border-radius:14px}.bphoto span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.btile:active{transform:none}}
+/* Today, Apple Health summary order: ring + Log food, body tiles, plan meals, week, then extras */
+.fsum .btn.flog{display:block;width:100%;margin:16px 0 0;font-size:18px;padding:15px}
+.fsub{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.flink{border:0;background:none;color:var(--bl);font:inherit;font-size:15px;font-weight:600;padding:8px 10px;cursor:pointer}
+.fplanh{text-align:center;margin:2px 0 0;font-size:13px}
+.pmcard{margin-top:22px}.pmcard h2{margin:0 0 2px}
+#pmeals+.streak{margin-top:12px}.wkcard{margin-top:0}
+.moreh{margin:30px 2px 10px}
+#more .icard{background:var(--card);margin:0 0 10px}
+.mlinks{background:var(--card);border-radius:16px;overflow:hidden}.mlinks .ybtn{margin:0;text-align:left;padding:14px 16px}.mlinks .ybtn+.ybtn{border-top:.5px solid var(--sep)}
+body:has(.sheet:not([hidden])) .toast{top:max(70px,env(safe-area-inset-top));bottom:auto}
