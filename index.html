@@ -13,7 +13,7 @@
 <meta name="claude:search" content="A free step-by-step diet calculator in English or Hindi, with food swaps, a weekly weigh-in check that adjusts calories, a shareable story card and a 12-week projection, that asks a few simple questions one at a time (body, belly, daily activity, gym days, goal, speed, food) and builds daily calories, a protein range, macros and a full desi meal day. Clean iPhone-style look with large titles, grouped lists, a calorie ring and a speed slider in yellow and black. Also called a macro calculator, cut plan generator or diet planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=27"></head><body>
+<link rel="stylesheet" href="css/app.css?v=28"></head><body>
 <header class="bar"><button class="back" id="back" type="button" hidden><span data-t="back"></span></button><div class="track" aria-hidden="true"><i id="prog" style="width:0"></i></div><span class="ct" id="ct"></span><button class="lang inst" id="inst" type="button" hidden></button><button class="lang" id="lang" type="button" aria-label="Change language"></button></header>
 <main>
 <section class="scr" id="s-intro">
@@ -63,21 +63,21 @@
 </div>
 <div class="tab" id="tab-prog">
 <h1 data-t="tb_prog"></h1>
+<div id="hl"></div>
 <div id="goal"></div>
 <div id="trend"></div>
-<div id="hub"></div>
-<div id="dost"></div>
-<div id="badges"></div>
-<div id="weekrep2"></div>
 <h2 data-t="h_chk"></h2>
 <div class="card"><p class="hint" style="margin:0 0 12px" data-t="chksub"></p>
 <div class="field" style="padding:0;background:none"><label for="cw"><span data-t="avgw"></span><small data-t="avgws"></small></label><div class="step"><button type="button" data-d="-1" data-f="cw" aria-label="Less">−</button><input id="cw" type="number" inputmode="decimal" min="35" max="200" step="0.1"><button type="button" data-d="1" data-f="cw" aria-label="More">+</button></div></div>
 <button class="btn" id="save" type="button" style="margin-top:12px" data-t="savewk"></button>
 <div id="log"></div><div id="verdict"></div><div id="rburn"></div></div>
-<h2 data-t="bk_h"></h2>
+<details class="pfold" id="pf-body"><summary data-t="hl_more"></summary><div id="hub"></div></details>
+<details class="pfold"><summary data-t="hl_more2"></summary><div id="dost"></div><div id="badges"></div><div id="weekrep2"></div></details>
+<details class="pfold"><summary data-t="hl_bk"></summary>
 <div class="card"><p class="hint" style="margin:0" data-t="bk_s"></p>
 <div class="btns"><button class="btn alt" id="bksave" type="button" data-t="bk_save"></button><button class="btn alt" id="bkload" type="button" data-t="bk_load"></button></div>
 <input id="bkfile" type="file" accept=".json,application/json" hidden><p class="fine" id="bkmsg" aria-live="polite"></p></div>
+</details>
 </div>
 <div class="tab" id="tab-learn">
 <h1 data-t="tb_learn"></h1>
@@ -104,14 +104,14 @@
 <div id="sv" class="sv" hidden role="dialog" aria-label="Your story card"><div><img alt="Your card for Instagram Story"><p id="svh"></p><button class="btn" id="svshare" type="button" hidden></button><button class="btn alt x" type="button" id="svdone"></button></div></div>
 <nav class="tabbar" id="tabbar" role="tablist" hidden><button role="tab" type="button" data-tab="today"><i>🔥</i><span data-t="tb_today"></span></button><button role="tab" type="button" data-tab="plan"><i>🍽️</i><span data-t="tb_plan"></span></button><button role="tab" type="button" data-tab="prog"><i>📈</i><span data-t="tb_prog"></span></button><button role="tab" type="button" data-tab="learn"><i>📚</i><span data-t="tb_learn"></span></button></nav>
 <div class="cta" id="cta"><p class="ctamsg" id="ctamsg" role="alert" hidden></p><button class="btn" id="next" type="button"></button><p class="fine" id="fine" data-t="fine"></p></div>
-<script src="js/keep.js?v=27"></script>
-<script src="js/core.js?v=27"></script>
-<script src="js/game.js?v=27"></script>
-<script src="js/fooddb.js?v=27"></script>
-<script src="js/food.js?v=27"></script>
-<script src="js/dost.js?v=27"></script>
-<script src="js/prog.js?v=27"></script>
-<script src="js/party.js?v=27"></script>
-<script src="js/eatout.js?v=27"></script>
-<script src="js/boot.js?v=27"></script>
+<script src="js/keep.js?v=28"></script>
+<script src="js/core.js?v=28"></script>
+<script src="js/game.js?v=28"></script>
+<script src="js/fooddb.js?v=28"></script>
+<script src="js/food.js?v=28"></script>
+<script src="js/dost.js?v=28"></script>
+<script src="js/prog.js?v=28"></script>
+<script src="js/party.js?v=28"></script>
+<script src="js/eatout.js?v=28"></script>
+<script src="js/boot.js?v=28"></script>
 </body></html>

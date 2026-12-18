@@ -466,10 +466,24 @@ function renderGoal(p){const el=$('goal');if(!el||!S.start)return;const cut=S.go
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=el.querySelector('.gb i');if(i)i.style.width=Math.max(pc>0?4:0,pc*100)+'%'}))}
 const BADGES=[[3,'🔥'],[7,'⭐'],[14,'💪'],[21,'🏆'],[30,'👑']];
 Object.assign(T,{g_h:['12-week goal','12 हफ़्ते का गोल'],g_none:['Save your morning weight below to start filling this bar.','यह बार भरना शुरू करने के लिए नीचे सुबह का वज़न सेव करें।'],g_done:['# of $ kg done (%%). Keep going.','$ में से # kg हो गया (%%)। लगे रहो।'],g_back:['# kg the other way right now. Water swings are normal; watch the 7-day average.','अभी # kg उल्टी तरफ़। पानी से ऊपर-नीचे होना नॉर्मल है; 7 दिन का औसत देखें।'],bd_d:['days','दिन']});
+// Highlights (like the iPhone Health app): three plain sentences about the last 7 days, at the top of Progress
+Object.assign(T,{hl_h:['Highlights','हाइलाइट्स'],hl_none:['Log your food for 2 days and your highlights show up here.','2 दिन खाना लिखें, फिर आपकी हाइलाइट्स यहाँ दिखेंगी।'],
+ hl_p:['You hit your protein on # of the $ days you logged this week.','इस हफ़्ते जिन $ दिन खाना लिखा, उनमें से # दिन प्रोटीन पूरा हुआ।'],
+ hl_k0:['You averaged # kcal a day. Right on target.','रोज़ औसत # kcal। बिल्कुल टारगेट पर।'],hl_ku:['You averaged # kcal a day, $ under your target.','रोज़ औसत # kcal, टारगेट से $ कम।'],hl_ko:['You averaged # kcal a day, $ over your target.','रोज़ औसत # kcal, टारगेट से $ ज़्यादा।'],
+ hl_w:['Your 7-day average weight is # kg, $ from last week.','आपका 7 दिन का औसत वज़न # kg, पिछले हफ़्ते से $।'],hl_w1:['Your 7-day average weight is # kg. Keep weighing in to see the change.','आपका 7 दिन का औसत वज़न # kg। बदलाव देखने के लिए वज़न लिखते रहें।'],hl_wn:['Weigh yourself in the morning 3 times this week to see your weight trend.','वज़न का ट्रेंड देखने के लिए इस हफ़्ते 3 बार सुबह वज़न करें।'],
+ hl_dn:['down','कम'],hl_up:['up','ज़्यादा'],hl_same:['the same as','बराबर'],hl_more:['Body, lifts, photos and more','बॉडी, लिफ़्ट, फ़ोटो और बाकी'],hl_more2:['Streaks and weekly report','स्ट्रीक और हफ़्ते की रिपोर्ट'],hl_bk:['Backup','बैकअप']});
+function highlightsHTML(p){if(typeof dayTot!='function')return'';let n=0,hit=0,sK=0;
+ for(let i=0;i<7;i++){const e=DAYS[dkey(dayOff(i))];if(!e||!((e.f||[]).length||(e.m||[]).length))continue;if(i==0&&!full(dkey(dayOff(0))))continue;const d=dayTot(p,e);n++;sK+=d.K;if(d.P>=p.pro*.9)hit++}
+ const li=[];const w=wtrend();
+ if(n>=2){li.push(['🥚',t('hl_p').replace('#',hit).replace('$',n)]);const av=sK/n,df=av-p.kcal;li.push(['🔥',(Math.abs(df)<=100?t('hl_k0'):t(df<0?'hl_ku':'hl_ko')).replace('#',r(av)).replace('$',r(Math.abs(df)))])}
+ else li.push(['🍽️',t('hl_none')]);
+ if(w.n7>=3){if(w.a0!=null){const d=w.a7-w.a0;li.push(['⚖️',t('hl_w').replace('#',w.a7.toFixed(1)).replace('$',Math.abs(d)<.05?t('hl_same'):`${Math.abs(d).toFixed(1)} kg ${t(d<0?'hl_dn':'hl_up')}`)])}else li.push(['⚖️',t('hl_w1').replace('#',w.a7.toFixed(1))])}
+ else li.push(['⚖️',t('hl_wn')]);
+ return`<h2 class="hlh">${t('hl_h')}</h2><div class="hl">${li.map(([e,x])=>`<p><span aria-hidden="true">${e}</span><span>${x}</span></p>`).join('')}</div>`}
 function renderToday(p){renderGoal(p);MEALS=Object.keys(p.M).filter(m=>m!='Treat');const k=dkey(new Date()),e=DAYS[k]||{m:[],w:false},left=MEALS.filter(m=>!e.m.includes(m)).length,n=streak();
  const best=Math.max(n,+(localStorage.getItem('bs-best')||0));try{localStorage.setItem('bs-best',best)}catch(x){}
  const wd=L?['र','सो','मं','बु','गु','शु','श']:['S','M','T','W','T','F','S'];
- const dots=[6,5,4,3,2,1,0].map(i=>{const d=dayOff(i),kk=dkey(d),x=DAYS[kk],c=full(kk)?'f':FRZ.includes(kk)?'z':x&&(x.m.length||x.w)?'h':'';return`<div class="${i?'':'now'}"><i class="${c}">${c=='f'?'✓':c=='z'?'❄️':''}</i>${wd[d.getDay()]}</div>`}).join('');
+ const dots=[6,5,4,3,2,1,0].map(i=>{const d=dayOff(i),kk=dkey(d),x=DAYS[kk],c=full(kk)?'f':FRZ.includes(kk)?'z':x&&((x.m||[]).length||x.w||(x.f||[]).length)?'h':'';return`<div class="${i?'':'now'}"><i class="${c}">${c=='f'?'✓':c=='z'?'❄️':''}</i>${wd[d.getDay()]}</div>`}).join('');
  const tipI=Math.floor(new Date(dkey(new Date())).getTime()/864e5)%T.tips[0].length;
  const msg=left?'':(T.ms[L][n]||t('td_done'));
  // Week dots (streak card sits right above). Weight now lives in the "Your body" tiles.
@@ -477,7 +491,7 @@ function renderToday(p){renderGoal(p);MEALS=Object.keys(p.M).filter(m=>m!='Treat
  window._wk={dots,n,best,msg};$('today').innerHTML='';
  // Bottom: the nice-to-haves, out of the way of daily logging
  const mo=$('more');if(mo)mo.innerHTML=`<h2 class="moreh">${t('more_h')}</h2><div class="tip"><span class="e">💡</span><span><b>${t('tip_h')}</b>${T.tips[L][tipI]}</span></div>${INST.show()?`<div class="icard"><img src="icon6-180.png" alt=""><span class="t"><b>${t('in_h')}</b>${t('in_s')}</span><button type="button" class="instgo">${t('in_b')}</button></div>`:''}<div class="mlinks">${typeof partyBtn=='function'?partyBtn():''}${typeof eatBtn=='function'?eatBtn():''}</div>`;
- $('trend').innerHTML=trendHTML();$('badges').innerHTML=`<div class="badges">${BADGES.map(([d,e])=>`<span class="${best>=d?'on':''}"><b>${e}</b>${d} ${t('bd_d')}</span>`).join('')}</div>`;
+ $('trend').innerHTML=trendHTML();{const h=$('hl');if(h)h.innerHTML=highlightsHTML(p)}$('badges').innerHTML=`<div class="badges">${BADGES.map(([d,e])=>`<span class="${best>=d?'on':''}"><b>${e}</b>${d} ${t('bd_d')}</span>`).join('')}</div>`;
  {const w=wtrend();if(w.n7>=3&&document.activeElement!==$('cw'))$('cw').value=w.a7.toFixed(1)}
  const sk=$('streak');sk.hidden=true;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`;try{renderGame(p,n,best)}catch(e){console.error(e)}try{renderFood(p)}catch(e){console.error(e)}try{renderDost()}catch(e){console.error(e)}try{renderHub()}catch(e){console.error(e)}try{renderKeep()}catch(e){console.error(e)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false}),m=b.dataset.td,was=full(k);

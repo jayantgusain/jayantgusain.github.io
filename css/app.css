@@ -321,3 +321,23 @@ button.frow.fedit{width:100%;border:0;background:none;font:inherit;color:inherit
 .fform .btn.qdel{margin:0;background:none;color:light-dark(#d70015,#ff6961);border:1px solid var(--sep)}
 @media(max-width:340px){.qopt{font-size:17px;min-height:48px}.fh{gap:12px}.fring{width:96px;height:96px}}
 .fchips[hidden],.fsearch[hidden]{display:none!important}
+/* one list + usual + week view (v28) */
+button.fring{border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.fring .fwkh{font-style:normal;font-size:11px;font-weight:700;color:var(--bl);margin-top:3px}
+.fus{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;border:1.5px dashed color-mix(in srgb,var(--y) 70%,var(--sep));border-radius:14px;background:color-mix(in srgb,var(--y) 10%,transparent);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.fus .t{flex:1;min-width:0}.fus small{display:block;font-size:12px;color:var(--sub);font-weight:600}.fus b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fusk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);font-weight:600;flex:none}.fus .fplus{flex:none;width:30px;height:30px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;font-weight:800;font-size:19px}
+#fl .fus{margin:0 0 10px}
+.fday h2{margin:0 0 8px}.dlist{border-radius:14px;overflow:hidden;background:var(--card2)}
+.drow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:52px}.drow+.drow{border-top:.5px solid var(--sep)}
+.drow .t{flex:1;min-width:0}.drow b{display:block;font-weight:600;font-size:15px}.drow small{display:block;color:var(--sub);font-size:13px}.drow small.fm1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dplan img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--y)}
+.dplan .ate{flex:none;border-radius:999px;padding:7px 12px;background:var(--y);color:#000;font-weight:700;font-size:14px}.dplan.on .ate{background:none;color:light-dark(#1a7f37,#30d158);padding:7px 4px}.dplan.on b{color:var(--sub)}
+.dk{flex:none;text-align:right;font-weight:700;font-size:15px}.dk small{font-weight:500;font-size:11px}
+.dnone{margin:0;padding:14px}.dhint{margin:10px 2px 0;font-size:13px}
+.wavg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wavg>div{background:var(--card);border-radius:14px;padding:12px 14px}.wavg small{display:block;color:var(--sub);font-size:13px;font-weight:600}.wavg b{font-size:22px;font-weight:800}.wavg b span{font-size:13px;color:var(--sub);font-weight:600}
+.wlist{background:var(--card);border-radius:14px;padding:6px 12px}.wrow{display:flex;align-items:center;gap:10px;padding:8px 0}.wrow+.wrow{border-top:.5px solid var(--sep)}.wrow.td .wd{font-weight:800;color:var(--ink)}
+.wd{width:38px;flex:none;font-size:14px;color:var(--sub);font-weight:600}.wbar{flex:1;height:10px;border-radius:99px;background:var(--card2);position:relative}.wbar i{display:block;height:100%;border-radius:99px;background:var(--y)}.wbar i.ov{background:#ff9f0a}.wbar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45;border-radius:2px}
+.wv{width:62px;flex:none;text-align:right;font-weight:700;font-size:14px}.wv small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.hlh{margin:18px 2px 8px}.hl{background:var(--card);border-radius:16px;padding:4px 16px;margin:0 0 12px}.hl p{display:flex;gap:12px;margin:0;padding:12px 0;font-size:16px;line-height:1.4}.hl p+p{border-top:.5px solid var(--sep)}.hl p>span:first-child{flex:none;font-size:20px}
+details.pfold{background:var(--card);border-radius:16px;margin:12px 0;padding:0 16px}details.pfold>summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}details.pfold>summary::-webkit-details-marker{display:none}details.pfold>summary::after{content:'›';color:var(--sub);font-size:22px;transition:transform .2s}details.pfold[open]>summary::after{transform:rotate(90deg)}details.pfold[open]{padding-bottom:12px}
+details.pfold .card{background:var(--card2)}
