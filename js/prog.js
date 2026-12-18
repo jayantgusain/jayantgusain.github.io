@@ -61,7 +61,7 @@ function renderHub(){const el=$('hub');if(!el||!done)return;if(!hubOn()){el.inne
 // ---- "Your body" tiles on Today (like the iPhone Health summary): waist, photos, strength are always one tap away
 const BT={h:['Your body','आपकी बॉडी'],add:['Add','जोड़ें'],due:['This week','इस हफ़्ते'],ago:['# days ago','# दिन पहले'],tod:['Today','आज'],
  ph0:['Day 1 photo','पहली फ़ोटो'],take:['📸 Take today’s photo','📸 आज की फ़ोटो लें'],all:['Compare before / after ›','पहले / बाद तुलना करें ›'],
- nph:['# photos','# फ़ोटो'],yd:['Yesterday','कल'],wt:['Weight','वज़न'],tap:['tap to add today','आज का जोड़ें'],start:['Start weight · tap to add','शुरुआत · आज का जोड़ें'],wsub:['Once a week','हफ़्ते में एक बार'],lsub:['Your gym lifts','जिम की लिफ़्ट'],wnote:['Same time daily: morning, after toilet, before food. Only the weekly average matters.','रोज़ एक ही समय: सुबह, टॉयलेट के बाद, खाने से पहले। सिर्फ़ हफ़्ते का औसत मायने रखता है।'],last:['Last','पिछला'],nph1:['1 photo','1 फ़ोटो'],best:['Best','बेस्ट'],x:['Done','हो गया'],saved:['Saved ✓','सेव ✓']};
+ nph:['# photos','# फ़ोटो'],yd:['Yesterday','कल'],wt:['Weight','वज़न'],tap:['tap to add today','आज का जोड़ें'],start:['Start weight','शुरुआत का'],wsub:['Once a week','हफ़्ते में एक बार'],lsub:['Your gym lifts','जिम की लिफ़्ट'],wnote:['Same time daily: morning, after toilet, before food. Only the weekly average matters.','रोज़ एक ही समय: सुबह, टॉयलेट के बाद, खाने से पहले। सिर्फ़ हफ़्ते का औसत मायने रखता है।'],last:['Last','पिछला'],nph1:['1 photo','1 फ़ोटो'],best:['Best','बेस्ट'],x:['Done','हो गया'],saved:['Saved ✓','सेव ✓']};
 const bt=k=>BT[k][L];
 const agoT=k=>{const n=Math.round((new Date(dkey(new Date())+'T00:00:00')-new Date(k+'T00:00:00'))/864e5);return n<=0?bt('tod'):n==1?bt('yd'):bt('ago').replace('#',n)};
 const agoN=k=>Math.round((new Date(dkey(new Date())+'T00:00:00')-new Date(k+'T00:00:00'))/864e5);
@@ -73,7 +73,7 @@ function renderNudge(){const el=$('hubnudge');if(!el||!done||!hubOn())return;con
  const tile=(id,ic,name,val,sub,due,img)=>`<button type="button" class="btile${due?' due':''}" data-bt="${id}"><span class="bti">${img?`<img src="${img}" alt="">`:ic}</span><span class="btn2">${name}${due?` <i>${bt('due')}</i>`:''}</span><b>${val}</b><small>${sub}</small></button>`;
  const wToday=kw&&agoN(kw[1])<=0;
  el.innerHTML=`<div class="body"><h2>${bt('h')}</h2><div class="btiles">`+
-  tile('weight','⚖️',bt('wt'),kw?`${kw[0]} kg`:`${+S.kg} kg`,wToday?bt('tod')+' ✓':kw?`${agoT(kw[1])} · ${bt('tap')}`:bt('start'),false)+
+  tile('weight','⚖️',bt('wt'),kw?`${kw[0]} kg`:`${+S.kg} kg`,wToday?bt('tod')+' ✓':kw?agoT(kw[1]):bt('start'),false)+
   tile('waist','📏',pt('waist'),lw?`${lw[1]} cm`:bt('add'),lw?agoT(lw[0]):bt('wsub'),lw?agoN(lw[0])>=7:false)+
   (PH_OK?tile('photo','📸',pt('photos'),lp?(PH.length==1?bt('nph1'):bt('nph').replace('#',PH.length)):bt('add'),lp?agoT(lp.d):bt('ph0'),lp?agoN(lp.d)>=14:false,lp?PURL[lp.d]:''):'')+
   tile('lift','🏋️',pt('lifts'),ls?setT(ls[1],ls[2]):bt('add'),ls?`${pt(ls[0])} · ${agoT(ls[3])}`:bt('lsub'),false)+

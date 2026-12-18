@@ -19,7 +19,7 @@ wr_h:['Your week','तेरा हफ़्ता'],wr_sun:['Sunday report card
 wr_g:[['Naya hafta, naya mauka. Start with 1 day.','Good start. Next week aim for 1 more day.','Solid week. Consistency is building.','Sher wala hafta 🦁 Keep it going.'],['नया हफ़्ता, नया मौका। 1 दिन से शुरू करो।','अच्छी शुरुआत। अगले हफ़्ते 1 दिन और।','बढ़िया हफ़्ता। आदत बन रही है।','शेर वाला हफ़्ता 🦁 ऐसे ही चलते रहो।']],
 wr_share:['Share my week','मेरा हफ़्ता शेयर करें'],
 army_h:['Jay\'s Army','जय की आर्मी'],army_s:['people have made their plan here','लोग यहाँ अपना प्लान बना चुके'],
-ln_h:['1-minute lessons','1 मिनट के सबक'],ln_s:['A new card unlocks every day. +10 XP each.','हर दिन नया कार्ड खुलता है। हर एक पर +10 XP।'],ln_done:['Got it ✓ +10 XP','समझ गया ✓ +10 XP'],ln_read:['Done ✓','पूरा ✓'],ln_lock:['Unlocks tomorrow','कल खुलेगा'],ln_reels:['Watch my reels on Instagram','इंस्टाग्राम पर मेरी रील्स देखें']
+ln_h:['1-minute lessons','1 मिनट के सबक'],ln_s:['A new card unlocks every day.','हर दिन नया कार्ड खुलता है।'],ln_done:['Got it ✓','समझ गया ✓'],ln_read:['Done ✓','पूरा ✓'],ln_lock:['Unlocks tomorrow','कल खुलेगा'],ln_reels:['Watch my reels on Instagram','इंस्टाग्राम पर मेरी रील्स देखें']
 });
 
 // ---------- small helpers ----------
@@ -93,18 +93,13 @@ function renderGame(p,n,best){const k=todayK(),x=DAYS[k]||{m:[]};
  const dn=items.filter(i=>i[1]).length,all=dn==items.length,rw=rewardOf(k);
  const dIn=S.start&&S.start.d?Math.max(0,dayNo(k)-dayNo(S.start.d)):0;window._dIn=dIn;
  // Day 1 stays simple: only food, weight and install. Extras arrive from day 2.
- $('mission').innerHTML=dIn<1?'':`<div class="mis${chOk?' done':''}"><div class="mh"><b>${t('ms_ch2')}</b></div>
- <div class="chal"><span class="ce">${ch[0]}</span><span class="ct">${L?ch[2]:ch[1]}</span>${chOk?`<span class="rw">+${rw} XP</span>`:`<button type="button" id="chgo">${t('ms_go')}</button>`}</div>
- ${FROZE?`<p class="frz">${t('fz_saved')}</p>`:''}</div>`;
- // level
- const xp=totalXP(),l=level(xp);$('lvlmini').innerHTML=dIn<1?'':`<a href="#" data-go="prog" class="lvlink">${lvlBar(xp)}</a>`;
- $('lvlcard').innerHTML=`<div class="card">${lvlBar(xp,true)}<div class="lvls">${LV.map(([v,nm,ic],i)=>`<span class="${i<=l.i?'on':''}"><b>${ic}</b>${nm}<small>${v} XP</small></span>`).join('')}</div><h3 class="gh">${t('lv_how')}</h3><ul class="tips">${T.lv_list[L].map(s=>`<li>${s}</li>`).join('')}</ul><p class="hint">${t('lv_fair')}</p><p class="hint">${freezeLeft()?t('fz_ok'):t('fz_used')}</p></div>`;
- if(LASTLV>=0&&l.i>LASTLV){toast(`${t('lv_up')} ${l.ico} ${l.name}!`);confetti();gc('level-'+l.i)}LASTLV=l.i;try{localStorage.setItem('bs-lvl',l.i)}catch(e){}
+ // No points, levels or challenges: one idea only, did I eat right today (Jay, 18 Dec: Apple-simple)
+ $('mission').innerHTML='';$('lvlmini').innerHTML='';
  // teaser: tomorrow
  const tm=dkey(dayOff(-1)),nc=chOf(tm),nl=nextLesson();
  $('teaser').innerHTML='';
  // weekly report: Today on Sundays, Progress always
- const wr=weekHTML();$('weekrep2').innerHTML=wr;$('weekrep').innerHTML=d.getDay()==0?wr.replace(t('wr_h'),t('wr_sun')):'';
+ const wr=weekHTML();$('weekrep2').innerHTML=wr;$('weekrep').innerHTML='';
  renderLearn();renderArmy()}
 
 // challenge done -> surprise reward
@@ -118,13 +113,13 @@ function toast(msg,big){document.querySelectorAll('.toast').forEach(e=>e.remove(
 function weekStats(){let fd=0,mt=0,xp=0;for(let i=0;i<7;i++){const k=dkey(dayOff(i)),x=DAYS[k];if(full(k))fd++;if(x)mt+=(x.m||[]).filter(m=>MEALS.includes(m)).length;xp+=dayXP(k)}
  const w=wtrend();return{fd,mt,xp,a7:w.n7>=3?w.a7:null,dw:w.n7>=3&&w.a0!=null&&w.pts.slice(0,7).filter(v=>v!=null).length>=3?w.a7-w.a0:null}}
 function weekHTML(){const s=weekStats(),g=s.fd>=6?3:s.fd>=4?2:s.fd>=1?1:0;
- return`<div class="card wrep"><h3 class="gh">${t('wr_h')}</h3><div class="wgrid"><div><b>${s.fd}/7</b><small>${t('wr_days')}</small></div><div><b>${s.mt}</b><small>${t('wr_meals')}</small></div><div><b>+${s.xp}</b><small>${t('wr_xp')}</small></div>${s.a7!=null?`<div><b>${s.a7.toFixed(1)}</b><small>${t('wr_wt')}${s.dw!=null?` (${s.dw>0?'+':s.dw<0?'−':''}${Math.abs(s.dw).toFixed(1)})`:''}</small></div>`:''}</div><p class="hint">${T.wr_g[L][g]}</p><button class="btn alt" type="button" id="wshare">${t('wr_share')}</button></div>`}
+ return`<div class="card wrep"><h3 class="gh">${t('wr_h')}</h3><div class="wgrid"><div><b>${s.fd}/7</b><small>${t('wr_days')}</small></div><div><b>${s.mt}</b><small>${t('wr_meals')}</small></div>${s.a7!=null?`<div><b>${s.a7.toFixed(1)}</b><small>${t('wr_wt')}${s.dw!=null?` (${s.dw>0?'+':s.dw<0?'−':''}${Math.abs(s.dw).toFixed(1)})`:''}</small></div>`:''}</div><p class="hint">${T.wr_g[L][g]}</p><button class="btn alt" type="button" id="wshare">${t('wr_share')}</button></div>`}
 document.addEventListener('click',async e=>{if(e.target.id!='wshare')return;gc('week-share');const s=weekStats(),xp=totalXP(),l=level(xp),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),ff='-apple-system,BlinkMacSystemFont,Inter,"Noto Sans Devanagari",system-ui,sans-serif';
  x.fillStyle='#000';x.fillRect(0,0,1080,1920);const g=x.createRadialGradient(540,700,50,540,700,900);g.addColorStop(0,'rgba(255,190,20,.25)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.textAlign='center';x.fillStyle='#ffd60a';x.font=`800 72px ${ff}`;x.fillText(L?'मेरा हफ़्ता':'MY WEEK',540,330);
  x.fillStyle='#fff';x.font=`900 300px ${ff}`;x.fillText(s.fd+'/7',540,700);x.fillStyle='#98989d';x.font=`600 44px ${ff}`;x.fillText(L?'पूरे दिन, प्लान पर':'full days on plan',540,780);
  const row=(k,v,y)=>{x.fillStyle='#98989d';x.font=`600 40px ${ff}`;x.fillText(k,540,y);x.fillStyle='#fff';x.font=`800 76px ${ff}`;x.fillText(v,540,y+86)};
- row(L?'खाने टिक किए':'Meals ticked',String(s.mt),920);row(L?'लेवल':'Level',`${l.ico} ${l.name} · ${xp} XP`,1120);if(s.dw!=null)row(L?'7 दिन का औसत वज़न':'7-day avg weight',`${s.dw>0?'+':s.dw<0?'−':''}${Math.abs(s.dw).toFixed(1)} kg`,1320);
+ row(L?'खाने टिक किए':'Meals ticked',String(s.mt),920);if(s.dw!=null)row(L?'7 दिन का औसत वज़न':'7-day avg weight',`${s.dw>0?'+':s.dw<0?'−':''}${Math.abs(s.dw).toFixed(1)} kg`,1120);
  x.fillStyle='#1c1c1e';x.beginPath();x.roundRect(80,1560,920,170,40);x.fill();x.fillStyle='#fff';x.font=`700 40px ${ff}`;x.fillText(L?'अपना फ्री प्लान बनाएँ':'Make your free plan',540,1632);x.fillStyle='#ffd60a';x.font=`800 48px ${ff}`;x.fillText('@jayant.gusain',540,1694);
  cardShare(c,'jayant-gusain-my-week','week-card-share')});
 
@@ -142,7 +137,7 @@ function unlockedN(){const st=S.start&&S.start.d?S.start.d:todayK();return Math.
 function nextLesson(){const u=unlockedN();return u<LN.length?LN[u]:null}
 function renderLearn(){const u=unlockedN();
  $('learn').innerHTML=`<p class="sub">${t('ln_s')}</p>`+LN.map((c,i)=>i<u?`<details class="lcard${LEARN.includes(i)?' read':''}"><summary><span class="le">${c[0]}</span><b>${L?c[2]:c[1]}</b>${LEARN.includes(i)?'<span class="lk">✓</span>':''}</summary><ul>${c[L?4:3].map(s=>`<li>${s}</li>`).join('')}</ul>${LEARN.includes(i)?`<p class="hint">${t('ln_read')}</p>`:`<button class="btn" type="button" data-ln="${i}">${t('ln_done')}</button>`}</details>`:`<div class="lcard lock"><span class="le">🔒</span><b>${L?c[2]:c[1]}</b><small>${i==u?t('ln_lock'):''}</small></div>`).join('')+`<a class="btn alt" style="margin-top:14px" href="https://www.instagram.com/jayant.gusain/reels/" target="_blank" rel="noopener">${t('ln_reels')}</a>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!b)return;const i=+b.dataset.ln;if(!LEARN.includes(i)){LEARN.push(i);LS.set('bs-learn',LEARN);gc('learn-'+i);toast('+10 XP 📚')}const open=i;renderToday(window._p);const d=document.querySelectorAll('#learn details')[open];if(d)d.open=true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!b)return;const i=+b.dataset.ln;if(!LEARN.includes(i)){LEARN.push(i);LS.set('bs-learn',LEARN);gc('learn-'+i);toast('✓ 📚')}const open=i;renderToday(window._p);const d=document.querySelectorAll('#learn details')[open];if(d)d.open=true});
 
 // ---------- Jay's Army: real count from GoatCounter only; hidden until it loads ----------
 let ARMY=null;

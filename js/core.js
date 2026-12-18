@@ -343,7 +343,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('sheet').hidden)c
 $('steps').addEventListener('click',e=>{if(e.target.id=='whey'){S.whey=S.whey=='y'?'n':'y';S.sw={};sync()}});
 $('shx').addEventListener('click',closeSheet);
 Object.assign(T,{tip_h:['AAJ KA GYAAN','आज का ज्ञान'],
-more_h:['More','और'],wt_h:['Today\'s weight','आज का वज़न'],wt_s:['Morning, after toilet, before food','सुबह, टॉयलेट के बाद, खाने से पहले'],wt_last:['Last','पिछला'],wt_b:['Save','सेव'],
+more_h:['Also for you','आपके लिए और'],wt_h:['Today\'s weight','आज का वज़न'],wt_s:['Morning, after toilet, before food','सुबह, टॉयलेट के बाद, खाने से पहले'],wt_last:['Last','पिछला'],wt_b:['Save','सेव'],
 tr_avg:['7-day average','7 दिन का औसत'],tr_vs:['vs last week','पिछले हफ़्ते से'],tr_one:['Daily weight jumps up and down with water. Only this average matters.','रोज़ का वज़न पानी से ऊपर-नीचे होता है। बस यह औसत मायने रखता है।'],tr_need:['Log a few mornings to see your real trend.','असली ट्रेंड देखने के लिए कुछ सुबह वज़न डालें।'],
 hello:[['Welcome back 💪','Wapas aa gaya, badhiya 💪','Aaj ka din bhi apna 💪'],['वापस आ गए, बढ़िया 💪','आज का दिन भी अपना 💪','फिर से स्वागत है 💪']],
 tips:[[
@@ -473,12 +473,13 @@ function renderToday(p){renderGoal(p);MEALS=Object.keys(p.M).filter(m=>m!='Treat
  const tipI=Math.floor(new Date(dkey(new Date())).getTime()/864e5)%T.tips[0].length;
  const msg=left?'':(T.ms[L][n]||t('td_done'));
  // Week dots (streak card sits right above). Weight now lives in the "Your body" tiles.
- $('today').innerHTML=`<div class="tcard wkcard" id="todaycard">${msg?`<p class="win">${msg}</p>`:''}<h2>${t('wk_h')}</h2><div class="wk">${dots}</div></div>`;
+ // Week dots + streak now sit inside the food card (renderFood reads these)
+ window._wk={dots,n,best,msg};$('today').innerHTML='';
  // Bottom: the nice-to-haves, out of the way of daily logging
  const mo=$('more');if(mo)mo.innerHTML=`<h2 class="moreh">${t('more_h')}</h2><div class="tip"><span class="e">💡</span><span><b>${t('tip_h')}</b>${T.tips[L][tipI]}</span></div>${INST.show()?`<div class="icard"><img src="icon6-180.png" alt=""><span class="t"><b>${t('in_h')}</b>${t('in_s')}</span><button type="button" class="instgo">${t('in_b')}</button></div>`:''}<div class="mlinks">${typeof partyBtn=='function'?partyBtn():''}${typeof eatBtn=='function'?eatBtn():''}</div>`;
  $('trend').innerHTML=trendHTML();$('badges').innerHTML=`<div class="badges">${BADGES.map(([d,e])=>`<span class="${best>=d?'on':''}"><b>${e}</b>${d} ${t('bd_d')}</span>`).join('')}</div>`;
  {const w=wtrend();if(w.n7>=3&&document.activeElement!==$('cw'))$('cw').value=w.a7.toFixed(1)}
- const sk=$('streak');sk.hidden=false;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`;try{renderGame(p,n,best)}catch(e){console.error(e)}try{renderFood(p)}catch(e){console.error(e)}try{renderDost()}catch(e){console.error(e)}try{renderHub()}catch(e){console.error(e)}try{renderKeep()}catch(e){console.error(e)}}
+ const sk=$('streak');sk.hidden=true;sk.innerHTML=n?`<span class="f">🔥</span><span>${n}${t('st_n')}<small>${t('st_sub')} · ${t('st_best')} ${best}</small></span>`:`<span class="f">🔥</span><span>${t('st_0')}<small>${t('st_sub')}</small></span>`;try{renderGame(p,n,best)}catch(e){console.error(e)}try{renderFood(p)}catch(e){console.error(e)}try{renderDost()}catch(e){console.error(e)}try{renderHub()}catch(e){console.error(e)}try{renderKeep()}catch(e){console.error(e)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const k=dkey(new Date()),x=DAYS[k]||(DAYS[k]={m:[],w:false}),m=b.dataset.td,was=full(k);
  if(m=='__w')x.w=!x.w;else x.m=x.m.includes(m)?x.m.filter(y=>y!=m):x.m.concat(m);try{localStorage.setItem('bs-days',JSON.stringify(DAYS))}catch(z){}
  try{navigator.vibrate&&navigator.vibrate(full(k)&&!was?[20,40,20]:8)}catch(z){}if(full(k)&&!was){confetti();gc('day-complete');const sn=streak();if([3,7,14,30].includes(sn))gc('streak-'+sn)}renderToday(window._p);});

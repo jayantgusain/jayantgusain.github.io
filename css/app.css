@@ -293,3 +293,12 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #more .icard{background:var(--card);margin:0 0 10px}
 .mlinks{background:var(--card);border-radius:16px;overflow:hidden}.mlinks .ybtn{margin:0;text-align:left;padding:14px 16px}.mlinks .ybtn+.ybtn{border-top:.5px solid var(--sep)}
 body:has(.sheet:not([hidden])) .toast{top:max(70px,env(safe-area-inset-top));bottom:auto}
+/* One-screen Today (18 Dec, round 2) */
+.fwk{margin-top:14px;padding-top:12px;border-top:.5px solid var(--sep)}.fwk .wk{margin:0 0 6px}.fwk .wk i{width:26px;height:26px;font-size:12px;line-height:24px}
+.fstk{margin:0;text-align:center;font-size:14px;color:var(--sub)}.fstk b{color:var(--ink)}
+.fsum .win{margin:12px 0 0}
+.body h2{margin:16px 2px 8px}.btile{min-height:0;padding:10px 12px}.btile .bti{height:24px;font-size:18px}.btile .bti img{width:24px;height:24px}.btile b{font-size:19px}
+.pmcard{margin-top:16px}.pmh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.pmh img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--y)}.pmh h2{margin:0}.pmh small{display:block;color:var(--sub);font-size:13px;line-height:1.3;margin-top:2px}
+#more{margin-top:8px}
+#rcoach[hidden],#streak[hidden],#today[hidden]{display:none!important}
+details.fadded{margin-top:12px}details.fadded summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--sub);padding:10px 2px;border-top:.5px solid var(--sep)}details.fadded summary::-webkit-details-marker{display:none}details.fadded summary b{color:var(--ink);font-weight:600}details.fadded[open] summary span:last-child{transform:rotate(90deg)}
