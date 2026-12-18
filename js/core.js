@@ -258,7 +258,27 @@ function openSheet(m,ok,oq){const cur=(S.sw||{})[m+'|'+ok]||[ok,oq];const A=alts
  $('sheet').hidden=false;$('shl').querySelector('button')?.focus()}
 function closeSheet(){$('sheet').hidden=true;SH=null}
 // weekly check-in
-function verdict(p){const cutting=S.goal=='cut'||S.goal=='recomp';const el=$('verdict');
+// Smart target: after 2+ weeks of food + weight logs, work out the person's REAL daily burn
+// (average eaten + weight change × 7,700 kcal/kg), like MacroFactor's adaptive expenditure.
+function realBurn(p){if(typeof planEaten!='function'||typeof logEaten!='function')return null;const days=[],wts=[];
+ // skip the first week after starting: early water loss would make the burn look too high
+ const st=S.start&&S.start.d?new Date(S.start.d+'T00:00'):null;if(st)st.setDate(st.getDate()+7);
+ for(let i=1;i<=21;i++){const dd=dayOff(i);if(st&&dd<st)break;const k=dkey(dd),e=DAYS[k];if(!e)continue;const K=e.kc!=null?+e.kc:planEaten(p,e)[1]+logEaten(e)[1];
+  if(K>=p.kcal*.6&&K<=p.kcal*2)days.push(K);if(+e.kg>0)wts.push([-i,+e.kg])}
+ if(days.length<10||wts.length<6||(wts[0][0]-wts[wts.length-1][0])<10)return null;
+ const n=wts.length,mx=wts.reduce((a,x)=>a+x[0],0)/n,my=wts.reduce((a,x)=>a+x[1],0)/n;
+ const slope=wts.reduce((a,x)=>a+(x[0]-mx)*(x[1]-my),0)/wts.reduce((a,x)=>a+(x[0]-mx)**2,0);
+ const eat=days.reduce((a,x)=>a+x,0)/days.length,est=Math.round((eat-slope*7700)/10)*10;
+ if(!(est>=1200&&est<=5000))return null;return{est,eat:Math.round(eat),n:days.length,wk:slope*7}}
+function renderBurn(p){const el=$('burn');if(!el)return;const b=realBurn(p);
+ if(!b){el.innerHTML=`<div class="burn"><b>${['Your real burn','आपकी असली बर्न'][L]}</b><p class="hint" style="margin:4px 0 0">${['Log your food and weight for 2 weeks (10+ full days, after your first week). Then the app works out how much YOU really burn and fixes your target. Paid apps charge for this.','2 हफ़्ते खाना और वज़न लिखें (पहले हफ़्ते के बाद 10+ पूरे दिन)। फिर ऐप बताएगा आप असल में कितना बर्न करते हैं और टारगेट ठीक करेगा। पेड ऐप इसके पैसे लेते हैं।'][L]}</p></div>`;return}
+ const cut=S.goal=='cut'||S.goal=='recomp',gain=S.goal=='gain'||S.goal=='bulk',dly=p.wk*7700/7;
+ const want=Math.round((cut?b.est-dly:gain?b.est+dly:b.est)/50)*50;let dl=Math.max(-300,Math.min(300,want-p.kcal));if(Math.abs(dl)<100)dl=0;
+ const done=S.burnAt&&(Date.now()-S.burnAt)<12*864e5;
+ el.innerHTML=`<div class="burn"><b>${['Your real burn','आपकी असली बर्न'][L]}: ${r(b.est)} kcal/${['day','दिन'][L]}</b><p class="hint" style="margin:4px 0 0">${[`From your last ${b.n} logged days: you ate ${r(b.eat)} a day and your weight moved ${b.wk>0?'+':''}${b.wk.toFixed(2)} kg a week. The formula guessed ${r(p.m)}.`,`पिछले ${b.n} दिनों से: आपने रोज़ ${r(b.eat)} खाया और वज़न हर हफ़्ते ${b.wk>0?'+':''}${b.wk.toFixed(2)} kg बदला। फ़ॉर्मूले का अंदाज़ा ${r(p.m)} था।`][L]} ${dl&&!done?'':done?['Plan updated.','प्लान अपडेट हो गया।'][L]:['Your target already fits. Change nothing.','आपका टारगेट सही है। कुछ मत बदलिए।'][L]}</p>${dl&&!done?`<button class="btn" id="burnapply" type="button">${(dl>0?['Update my plan: +','प्लान अपडेट करें: +']:['Update my plan: −','प्लान अपडेट करें: −'])[L]}${Math.abs(dl)} kcal</button>`:''}<p class="fine">${['Only as good as your logging: log everything you eat, even chai.','जितना सही लिखेंगे उतना सही: सब कुछ लिखें, चाय भी।'][L]}</p></div>`;
+ if(dl&&!done)$('burnapply').dataset.dl=dl}
+document.addEventListener('click',e=>{if(e.target.id!='burnapply')return;S.adj=(+S.adj||0)+(+e.target.dataset.dl);S.burnAt=Date.now();save();gc('burn-apply');result()});
+function verdict(p){const cutting=S.goal=='cut'||S.goal=='recomp';const el=$('verdict');try{renderBurn(p)}catch(x){console.error(x)}
  $('log').innerHTML=LOG.length?`<div class="list" style="margin-top:12px">${LOG.slice(-6).map((e,i,a)=>{const j=LOG.length-a.length+i,pr=LOG[j-1];const d=pr?(e.w-pr.w):0;return`<div class="it"><span class="t">${e.d}</span><span class="p">${e.w} kg${pr?` <small class="dl">${d>0?'+':''}${d.toFixed(2)}</small>`:''}</span></div>`}).join('')}</div>`:'';
  if(LOG.length<2){el.innerHTML=LOG.length?`<p class="hint">${['Saved. Come back next week to compare.','सेव हो गया। अगले हफ़्ते तुलना के लिए वापस आएँ।'][L]}</p>`:'';return}
  const rate=(a,b)=>{const days=Math.max(5,(new Date(b.d)-new Date(a.d))/864e5);return(a.w-b.w)/(days/7)};

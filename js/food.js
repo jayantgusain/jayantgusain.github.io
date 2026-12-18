@@ -6,7 +6,7 @@ const FT={
  f_left:['Left today','आज बाकी'],f_over:['over today','आज ज़्यादा'],f_add:['+ Add food','+ खाना जोड़ें'],f_scan:['Scan barcode','बारकोड स्कैन'],
  f_plan:['Ticked plan meals count by themselves.','टिक किए प्लान मील अपने-आप जुड़ जाते हैं।'],f_planrow:['Plan meals ticked','टिक किए प्लान मील'],
  f_copy:['Same as yesterday','कल जैसा ही'],f_none:['Ate something outside the plan? Chai, samosa, a party plate: add it in 2 taps.','प्लान से बाहर कुछ खाया? चाय, समोसा, पार्टी की प्लेट: 2 टैप में जोड़ें।'],
- f_search:['Search: dal, roti, anda, chai…','खोजें: दाल, रोटी, अंडा, चाय…'],f_recent:['Recent','हाल का'],f_all:['All','सब'],f_done:['Done','हो गया'],
+ f_search:['Type what you ate: 2 roti, dal, chai','जो खाया लिखें: 2 रोटी, दाल, चाय'],f_qa:['Add these','ये जोड़ें'],f_qh:['Got it:','समझ गया:'],f_qmiss:['Not found:','नहीं मिला:'],f_qmiss2:['search it on its own below, or add your own.','अकेले नीचे खोजें या खुद जोड़ें।'],f_qadded:['Added # foods','# चीज़ें जोड़ीं'],f_qfix:['Wrong match? Tap ✕ and search it alone.','गलत मिला? ✕ दबाएँ और अकेले खोजें।'],f_recent:['Recent','हाल का'],f_all:['All','सब'],f_done:['Done','हो गया'],
  f_added:['Added','जोड़ा'],f_undo:['Undo','वापस'],f_own:['Not here? Add your own','नहीं मिला? खुद जोड़ें'],
  f_name:['Name','नाम'],f_k:['kcal','kcal'],f_p:['Protein (g)','प्रोटीन (g)'],f_save:['Add','जोड़ें'],f_per:['per 100 g, from the pack label','प्रति 100 g, पैक के लेबल से'],
  f_g:['How much did you eat? (g)','कितना खाया? (g)'],f_serv:['for 1 serving','1 सर्विंग के लिए'],
@@ -21,14 +21,16 @@ const FT={
  f_privacy:['Only the barcode number is sent to Open Food Facts, a free public database. Everything else stays on your phone.','सिर्फ़ बारकोड नंबर Open Food Facts (फ्री पब्लिक डेटाबेस) को जाता है। बाकी सब आपके फ़ोन में रहता है।'],
  f_pdone:['Protein target hit ✅ Sher!','प्रोटीन टारगेट पूरा ✅ शेर!'],
  f_overmsg:['A bit over today. No stress, one day never breaks a cut. Back to the plan tomorrow.','आज थोड़ा ज़्यादा हो गया। टेंशन नहीं, एक दिन से कट नहीं टूटता। कल फिर प्लान पर।'],
- f_less:['Less','कम'],f_more:['More','ज़्यादा'],
+ f_nova:[['','Not processed','Lightly processed','Processed','Ultra-processed'],['','प्रोसेस नहीं','थोड़ा प्रोसेस्ड','प्रोसेस्ड','अल्ट्रा-प्रोसेस्ड']],f_nova4:['Fine sometimes. Keep most of your day ghar ka khana.','कभी-कभी ठीक है। दिन का ज़्यादा हिस्सा घर का खाना रखें।'],f_less:['Less','कम'],f_more:['More','ज़्यादा'],
 };
 const ft=k=>FT[k][L];
-const FCAT=[['ghar',['Ghar ka khana','घर का खाना']],['roti',['Roti & rice','रोटी, चावल']],['protein',['Protein','प्रोटीन']],['snack',['Snacks','स्नैक्स']],['fruit',['Fruits','फल']],['drink',['Drinks','पेय']]];
+// How processed a packet is (NOVA group from Open Food Facts), like the new iPhone Health app shows
+const novaTag=n=>n>=1&&n<=4?`<span class="nova n${n}">${FT.f_nova[L][n]}</span>${n==4?` <small>${ft('f_nova4')}</small>`:''}`:'';
+const FCAT=[['ghar',['Ghar ka khana','घर का खाना']],['street',['Street food','स्ट्रीट फ़ूड']],['sweet',['Sweets','मिठाई']],['roti',['Roti & rice','रोटी, चावल']],['protein',['Protein','प्रोटीन']],['snack',['Snacks','स्नैक्स']],['fruit',['Fruits','फल']],['drink',['Drinks','पेय']]];
 const FOLD={curd:'protein',banana:'fruit',dal:'ghar',roti:'roti',sabzi:'ghar',whey:'protein',milk:'drink',soya:'protein',paneer:'protein',egg:'protein',white:'protein',chicken:'protein',pb:'snack',kitkat:'snack',rice:'roti',poha:'roti',paratha:'roti',chilla:'roti',upma:'roti',rajma:'ghar',chole:'ghar',sambhar:'ghar',khichdi:'ghar',eggc:'protein',chickc:'protein',oats:'roti',chickr:'protein',ricer:'roti',almond:'snack',walnut:'snack',honey:'snack',oil:'snack'};
 const FTAG={curd:'dahi amul yogurt',egg:'anda boiled',white:'anda safedi',chicken:'murga murgh',chickr:'murga murgh',chickc:'murga murgh',soya:'nutrela chunks',roti:'chapati phulka',rice:'chawal bhat',ricer:'chawal',sabzi:'sabji subzi bhindi lauki tori',whey:'protein shake',milk:'doodh dudh',pb:'peanut butter',dal:'moong daal',banana:'kela',kitkat:'chocolate',eggc:'anda',paneer:'amul',oats:'daliya',almond:'badam',walnut:'akhrot',honey:'shahad',oil:'tel sarson'};
 let PROD={};try{PROD=JSON.parse(localStorage.getItem('bs-prod')||'{}')}catch(e){}
-const saveProd=()=>{try{localStorage.setItem('bs-prod',JSON.stringify(PROD))}catch(e){}};
+const saveProd=()=>{try{localStorage.setItem('bs-prod',JSON.stringify(PROD))}catch(e){}try{QIDX=null}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fItem(k){
  if(FD[k])return{n:FD[k][L],u:FD[k][2+L],p:FD[k][4],kc:FD[k][5],c:FD[k][6],tg:FD[k][7]+' '+FD[k][0]+' '+FD[k][1]};
@@ -43,6 +45,7 @@ function planEaten(p,e){let P=0,K=0;if(!p||!e)return[0,0];const SM=swapped(p);fo
 function logEaten(e){let P=0,K=0;for(const [k,q] of (e&&e.f)||[]){const it=fItem(k);if(it){P+=it.p*q;K+=it.kc*q}}return[P,K]}
 const fq=q=>q==0.5?'½':q%1?Math.floor(q)+'½':String(q);
 function renderFood(p){const el=$('food');if(!el||!p)return;const k=todayK(),e=DAYS[k]||{m:[],f:[]};const [pp,pk]=planEaten(p,e),[lp,lk]=logEaten(e);const P=pp+lp,K=pk+lk;
+ if(DAYS[k]&&DAYS[k].kc!==Math.round(K)){DAYS[k].kc=Math.round(K);saveDays()} // snapshot: what today added up to with today's plan
  const pd=typeof partyDelta=='function'?partyDelta(p,k):0;const tk=p.kcal+pd,tp=p.pro,a=Math.min(1,K/tk),over=K>tk+50,pl=Math.max(0,tp-P);
  const yd=DAYS[dkey(dayOff(1))];const canCopy=!(e.f&&e.f.length)&&yd&&yd.f&&yd.f.length;
  const rows=(e.f||[]).map(([fk,q],i)=>{const it=fItem(fk);if(!it)return'';return`<div class="frow"><span class="t"><b>${esc(it.n)}</b><small>${fq(q)} × ${esc(it.u)} · ${Math.round(it.p*q)} g · ${r(it.kc*q)} kcal</small></span><span class="fqb"><button type="button" data-fm="${i}" aria-label="${ft('f_less')}: ${esc(it.n)}">${q<=0.5?'✕':'−'}</button><button type="button" data-fp="${i}" aria-label="${ft('f_more')}: ${esc(it.n)}">+</button></span></div>`}).join('');
@@ -57,12 +60,61 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fm],[dat
  if(b.id=='fadd')return openFood();if(b.id=='fscan'){gc('food-scan-tap');return liveScan()}
  if(b.id=='fcopy'){const y=DAYS[dkey(dayOff(1))];e.f=(y.f||[]).map(x=>[x[0],x[1]]);saveDays();gc('food-copy');return refreshFood()}
  const i=+(b.dataset.fm??b.dataset.fp);if(!e.f||!e.f[i])return;if(b.dataset.fp!=null)e.f[i][1]+=e.f[i][1]<1?0.5:1;else{const q=e.f[i][1];e.f[i][1]=q>1?q-1:q-0.5;if(e.f[i][1]<=0)e.f.splice(i,1)}saveDays();refreshFood()});
+
+// ---- Type what you ate in one line (Hinglish, English or Hindi): "2 roti, 1 katori dal, chai, aadha plate biryani"
+// Runs on the phone: numbers and portion words are read, each food is matched to the food list. Nothing is sent anywhere.
+const QN={ek:1,one:1,do:2,two:2,teen:3,three:3,char:4,chaar:4,four:4,panch:5,paanch:5,five:5,che:6,chhe:6,six:6,saat:7,seven:7,aath:8,eight:8,aadha:.5,adha:.5,aadhi:.5,adhi:.5,half:.5,dedh:1.5,dhai:2.5,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'आधा':.5,'आधी':.5,'डेढ़':1.5,'ढाई':2.5};
+const QSTOP=new Set('katori katoris bowl bowls plate plates glass glasses cup cups piece pieces pc pcs slice slices scoop scoops serving servings khaya khayi khaye khaa kha liya li liye pi piya piyi pee aaj maine mene i ate had have a an of the some thoda thodi bas me mein mai ka ki ke wala wali wale with saath sath nashta breakfast lunch dinner snack raat subah dopahar shaam and aur or plus also bhi big small bada badi chota choti medium full cooked homemade ghar se tbsp tsp spoon chammach कटोरी प्लेट गिलास कप पीस और के की का साथ में खाया खाई खाए पी लिया'.split(' '));
+const QPREF={roti:'roti',rotis:'roti',chapati:'roti',chapatti:'roti',phulka:'roti',dal:'dal',dhal:'dal',rice:'rice',chaval:'rice',chawal:'rice',bhat:'rice',anda:'egg',ande:'egg',egg:'egg',eggs:'egg',chai:'chai',tea:'chai',milk:'milk',dudh:'milk',doodh:'milk',paner:'paneer100',paneer:'paneer100',chicken:'chickc',murga:'chickc',sabzi:'sabzi',sabji:'sabzi',subzi:'sabzi',dahi:'dahi',curd:'dahi',banana:'banana',kela:'banana',coffee:'coffee',paratha:'paratha',parantha:'paratha',biryani:'biryani',samosa:'samosa',whey:'whey',shake:'whey',omelette:'omelette',omlet:'omelette',poha:'poha',upma:'upma',idli:'idli',dosa:'dosa',rajma:'rajma',chole:'chole',chhole:'chole',khichdi:'khichdi',oats:'oats',apple:'apple',seb:'apple',mango:'mango',aam:'mango',soya:'soya',ladoo:'ladoo',laddu:'ladoo',maggi:'',bread:'',
+ 'रोटी':'roti','दाल':'dal','चावल':'rice','अंडा':'egg','अंडे':'egg','चाय':'chai','दूध':'milk','पनीर':'paneer100','दही':'dahi','केला':'banana','सब्ज़ी':'sabzi','सब्जी':'sabzi','पराठा':'paratha'};
+const qn=w=>w.toLowerCase().replace(/[’']/g,'').replace(/(.)\1+/g,'$1').replace(/w/g,'v').replace(/z/g,'j').replace(/ph/g,'f').replace(/ee/g,'i');
+let QIDX=null;
+function qIndex(){const m={};for(const k of FKEYS()){const it=fItem(k);if(!it)continue;const ws=new Set((it.n+' '+it.tg).toLowerCase().replace(/[^a-z0-9\u0900-\u097f ]/g,' ').split(/\s+/).filter(Boolean).map(qn));
+  for(const w of ws){(m[w]=m[w]||[]).push(k);if(w.length>3&&w.endsWith('s'))(m[w.slice(0,-1)]=m[w.slice(0,-1)]||[]).push(k)}}return m}
+const QPORT=/^(katori|katoris|bowl|bowls|plate|plates|glass|glasses|cup|cups|serving|servings|scoop|scoops|कटोरी|प्लेट|गिलास|कप)$/;
+// "6 golgappe" when one serving is "6 puri" = 1 serving
+function qUnitN(k,it){if(k=='omelette'||k=='anda_bh')return 0;const m=String(it.u||'').match(/^(\d+)\s+(?!g\b|ml\b|g,|ml,)/);return m?+m[1]:0}
+function qUnitG(it){const u=String(it.u||'');const m=u.match(/^(\d+)\s*(g|ml)\b/)||u.match(/,\s*(\d+)\s*(g|ml)$/);return m?+m[1]:0}
+function qParse(text){QIDX=QIDX||qIndex();const out=[],miss=[];
+ const chunks=String(text).toLowerCase().replace(/½/g,' .5 ').split(/[,;+&\n]|\band\b|\baur\b|\bwith\b|और/);
+ for(const ch of chunks){const tk=ch.replace(/(\d)(g|gm|gms|ml|gram|grams)\b/g,'$1 $2').replace(/[^a-z0-9.\u0900-\u097f ]/g,' ').split(/\s+/).filter(Boolean);
+  let q=null,gr=null,last=-1,lastQ=false,port=false;for(let i=0;i<tk.length;){const w=tk[i];
+   if(/^\d+(\.\d+)?$/.test(w)||/^\.\d+$/.test(w)){const v=parseFloat(w);if(/^(g|gm|gms|gram|grams|ml)$/.test(tk[i+1]||'')){gr=v;i+=2}else{q=v;i++}continue}
+   if(QN[w]!=null&&!(w=='do'&&q!=null)){q=QN[w];i++;continue}
+   if(QPORT.test(w)){port=true;i++;continue}
+   if(QSTOP.has(w)||/^(g|gm|gms|gram|grams|ml)$/.test(w)){i++;continue}
+   let hit=null,len=0;
+   for(let n=Math.min(3,tk.length-i);n>=1&&!hit;n--){const win=tk.slice(i,i+n).filter(x=>!QSTOP.has(x)).map(qn);if(!win.length)continue;
+    const pk=QPREF[w]??QPREF[qn(w)]??(w.length>3&&w.endsWith('s')?QPREF[w.slice(0,-1)]:undefined);if(n==1&&pk&&fItem(pk)){hit=pk;len=1;break}
+    let c=null;for(const x of win){const l=QIDX[x]||(x.length>3&&x.endsWith('s')?QIDX[x.slice(0,-1)]:null)||[];c=c==null?l.slice():c.filter(k=>l.includes(k));if(!c.length)break}
+    if(c&&c.length){const sc=k=>fItem(k).n.split(' ').length-(q!=null&&qUnitN(k,fItem(k))==q?10:0);c.sort((a,b)=>sc(a)-sc(b));hit=c[0];len=n}}
+   if(!hit){if(w.length>1&&!/^\d/.test(w))miss.push(w);i++;continue}
+   let qq=q!=null?q:1;if(gr!=null){const ug=qUnitG(fItem(hit));qq=ug?gr/ug:qq}else if(q!=null&&!port){const un=qUnitN(hit,fItem(hit));if(un>1)qq=q/un}
+   // "3 ande ka omelette": the eggs are the omelette (1 omelette = 2 eggs)
+   if((hit=='omelette'||hit=='anda_bh')&&last>=0&&out[last][0]=='egg'&&q==null){qq=out[last][1]/2;out.splice(last,1)}
+   qq=Math.max(.5,Math.round(qq*2)/2);const j=out.findIndex(x=>x[0]==hit);if(j>=0){out[j][1]+=qq;last=j}else{out.push([hit,qq]);last=out.length-1}lastQ=q!=null||gr!=null;q=null;gr=null;port=false;i+=len}
+  // "golgappe 6": a number after the food
+  if(q!=null&&last>=0&&!lastQ){const k=out[last][0],un=port?0:qUnitN(k,fItem(k));out[last][1]=Math.max(.5,Math.round((un>1?q/un:q)*2)/2)}}
+ return{items:out,miss:[...new Set(miss)]}}
+let QP=null;
+function quickCard(text){const t=(text||'').trim();if(!t){QP=null;return''}
+ const r0=qParse(t);const multi=/[\d,½+&\n]|\band\b|\baur\b|और/.test(t)||r0.items.length>1||t.split(/\s+/).some(w=>QN[w.toLowerCase()]!=null);
+ if(!multi||!r0.items.length){QP=null;return''}QP=r0;let P=0,K=0;for(const [k,q] of r0.items){const it=fItem(k);P+=it.p*q;K+=it.kc*q}
+ return`<div class="qcard"><p class="qh">${ft('f_qh')}</p>${r0.items.map(([k,q],i)=>{const it=fItem(k);return`<div class="qrow"><span class="t"><b>${fq(q)} × ${esc(it.n)}</b><small>${esc(it.u)} · ${Math.round(it.p*q)} g · ${r(it.kc*q)} kcal</small></span><button type="button" class="qx" data-qx="${i}" aria-label="${ft('f_less')}: ${esc(it.n)}">✕</button></div>`}).join('')}
+ ${r0.miss.length?`<p class="qmiss">${ft('f_qmiss')} <b>${esc(r0.miss.join(', '))}</b>. ${ft('f_qmiss2')}</p>`:`<p class="qmiss">${ft('f_qfix')}</p>`}
+ <button type="button" class="btn" id="qadd">${ft('f_qa')} · ${Math.round(P)} g ${ft('f_pro')} · ${r(K)} kcal</button></div>`}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-qx]');if(x&&QP){QP.items.splice(+x.dataset.qx,1);const el=$('fquick');if(!QP.items.length){el.innerHTML='';return}
+  // redraw from the edited list
+  const keep=QP;el.innerHTML=quickCardFrom(keep);return}
+ if(e.target.closest('#qadd')&&QP&&QP.items.length){const n=QP.items.length;for(const [k,q] of QP.items)addFood(k,q);gc('food-quick/'+n);toast(ft('f_qadded').replace('#',n));QP=null;$('fq').value='';closeFood()}});
+function quickCardFrom(r0){QP=r0;let P=0,K=0;for(const [k,q] of r0.items){const it=fItem(k);P+=it.p*q;K+=it.kc*q}
+ return`<div class="qcard"><p class="qh">${ft('f_qh')}</p>${r0.items.map(([k,q],i)=>{const it=fItem(k);return`<div class="qrow"><span class="t"><b>${fq(q)} × ${esc(it.n)}</b><small>${esc(it.u)} · ${Math.round(it.p*q)} g · ${r(it.kc*q)} kcal</small></span><button type="button" class="qx" data-qx="${i}" aria-label="${ft('f_less')}: ${esc(it.n)}">✕</button></div>`}).join('')}<button type="button" class="btn" id="qadd">${ft('f_qa')} · ${Math.round(P)} g ${ft('f_pro')} · ${r(K)} kcal</button></div>`}
 // ---- Add-food sheet
 let FCATSEL='';
 function recentKeys(){const seen=[];for(let i=0;i<30&&seen.length<12;i++){const x=DAYS[dkey(dayOff(i))];for(const [k] of (x&&x.f)||[])if(!seen.includes(k)&&fItem(k))seen.push(k)}return seen}
 function fRow(k){const it=fItem(k);return`<button type="button" class="opt fo" data-fa="${esc(k)}"><span class="t"><b>${esc(it.n)}</b><small>${esc(it.u)} · ${Math.round(it.p*10)/10} g ${ft('f_pro')} · ${r(it.kc)} kcal</small></span><span class="fplus" aria-hidden="true">+</span></button>`}
-function fList(){const q=($('fq').value||'').trim().toLowerCase();let ks;
- if(q){const w=q.split(/\s+/);ks=FKEYS().filter(k=>{const it=fItem(k);if(!it)return false;const h=(it.n+' '+it.tg).toLowerCase();return w.every(x=>h.includes(x))}).slice(0,40)}
+function fList(){const q=($('fq').value||'').trim().toLowerCase();let ks;const qc=$('fquick');if(qc)qc.innerHTML=quickCard($('fq').value);
+ if(q){const w=q.split(/\s+/);ks=FKEYS().filter(k=>{const it=fItem(k);if(!it)return false;const h=(it.n+' '+it.tg).toLowerCase();return w.every(x=>h.includes(x))}).slice(0,40);if(QP&&!ks.length)ks=[]}
  else if(FCATSEL)ks=FKEYS().filter(k=>{const it=fItem(k);return it&&(FCATSEL=='mine'?it.c=='mine':it.c==FCATSEL)});
  else{const rc=recentKeys();ks=rc.length?rc:['roti','toor','sabzi','rice','dahi','chai','egg','omelette','banana','paneer100','peanut','samosa']}
  $('fl').innerHTML=(ks.length?ks.map(fRow).join(''):'')+`<button type="button" class="opt fo own" data-fown="1"><span class="t"><b>${ft('f_own')}</b></span><span class="fplus" aria-hidden="true">✎</span></button>`;
@@ -85,11 +137,11 @@ function formHTML(o){const per=o.mode=='prod';return`${o.msg?`<p class="hint fms
  ${per?`<label class="ff">${ft('f_g')}<input id="fgr" type="number" inputmode="decimal" min="1" max="2000" value="${o.g||100}"></label>`:''}
  <p class="ferr" id="ferr" role="alert"></p><button type="button" class="btn" id="fsave">${ft('f_save')}</button>
  ${per?`<p class="hint">${ft('f_privacy')}</p>`:''}`}
-function showForm(o){FMODE=o;$('fl').hidden=true;$('fq').hidden=$('fcats').hidden=true;$('fform').hidden=false;$('fform').innerHTML=formHTML(o);$('fsheet').hidden=false;setTimeout(()=>{const x=o.n?(o.k!==''&&o.k!=null?$('fgr')||$('fk'):$('fk')):$('fn');x&&x.focus({preventScroll:true})},60)}
+function showForm(o){FMODE=o;{const qc=$('fquick');if(qc)qc.innerHTML=''}QP=null;$('fl').hidden=true;$('fq').hidden=$('fcats').hidden=true;$('fform').hidden=false;$('fform').innerHTML=formHTML(o);$('fsheet').hidden=false;setTimeout(()=>{const x=o.n?(o.k!==''&&o.k!=null?$('fgr')||$('fk'):$('fk')):$('fn');x&&x.focus({preventScroll:true})},60)}
 function ownForm(){$('fsh').textContent=ft('f_own');showForm({mode:'own',n:($('fq').value||'').trim()})}
 function saveForm(){const n=($('fn').value||'').trim().slice(0,60),k=parseFloat($('fk').value),p=parseFloat($('fpro').value)||0,per=FMODE.mode=='prod',g=per?parseFloat($('fgr').value):100;
  if(!n||(per&&($('fpro').value||'').trim()==='')||!((per?k>0:k>=0)&&k<=(per?950:3000))||!(p>=0&&p<=100)||!(g>=1&&g<=2000)||(per&&p*4>k*1.15+8)){$('ferr').textContent=L?'पैक से नाम, kcal और प्रोटीन भरें (प्रोटीन न हो तो 0 लिखें)।':'Fill in the name, kcal and protein from the pack (type 0 if it has no protein).';return}
- const key=per&&FMODE.code?'b:'+FMODE.code:'c:'+Date.now().toString(36);PROD[key]=per?{n,k,p,g,b:FMODE.code||''}:{n,k,p,g:100};saveProd();addFood(key,1);gc(per?'food-barcode-add':'food-custom');toast(`${ft('f_added')}: ${n}`);closeFood()}
+ const key=per&&FMODE.code?'b:'+FMODE.code:'c:'+Date.now().toString(36);PROD[key]=per?Object.assign({n,k,p,g,b:FMODE.code||''},FMODE.nova?{v:FMODE.nova}:{}):{n,k,p,g:100};saveProd();addFood(key,1);gc(per?'food-barcode-add':'food-custom');toast(`${ft('f_added')}: ${n}`);closeFood()}
 // ---- Barcode: live camera (or a photo) -> code (BarcodeDetector, else zxing-cpp WASM loaded on demand) -> Open Food Facts
 let ZX=null;const loadZX=()=>ZX||(ZX=new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/vendor/zxing-wasm-reader.js?v=1';s.onload=()=>{const Z=window.ZXingWASM;Z.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?new URL('js/vendor/zxing_reader.wasm',location.href).href:pre+p},fireImmediately:true});ok(Z)};s.onerror=e=>{ZX=null;no(e)};document.head.appendChild(s)}));
 const BFMT=['EAN13','EAN8','UPCA','UPCE'];let BD=null;
@@ -127,15 +179,15 @@ document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id=='lsx
  if(id=='lstype'){liveStop();gc('scan-type-tap');scanUI(ft('f_typeit'));setTimeout(()=>{const i=$('fcode');if(i)i.focus()},50)}});
 function scanUI(msg){$('fsh').textContent=ft('f_scan');$('fx').textContent=ft('f_done');$('fl').hidden=true;$('fq').hidden=$('fcats').hidden=true;$('fform').hidden=false;$('fform').innerHTML=`<p class="hint fmsg2">${msg}</p><div class="ff2"><label class="ff">${ft('f_code')}<input id="fcode" type="text" inputmode="numeric" maxlength="14" autocomplete="off"></label><button type="button" class="btn" id="fcodego" style="align-self:end;flex:none;width:auto;padding:0 22px">${ft('f_find')}</button></div><button type="button" class="ybtn" id="fphoto">📷 ${ft('f_photo')}</button><p class="hint">${ft('f_privacy')}</p>`;$('fsheet').hidden=false}
 async function lookup(code){if(!/^\d{8,14}$/.test(code)){scanUI(ft('f_nobar'));return}
- if(PROD['b:'+code]&&+PROD['b:'+code].k>0){const x=PROD['b:'+code];gc('scan-known');$('fsh').textContent=x.n;return showForm({mode:'prod',code,n:x.n,k:x.k,p:x.p,g:x.g,msg:ft('f_found')})}
+ if(PROD['b:'+code]&&+PROD['b:'+code].k>0){const x=PROD['b:'+code];gc('scan-known');$('fsh').textContent=x.n;return showForm({mode:'prod',code,nova:x.v||0,n:x.n,k:x.k,p:x.p,g:x.g,msg:ft('f_found')+(x.v?'<br>'+novaTag(x.v):'')})}
  scanUI(ft('f_look'));$('fcode').value=code;
  if(!navigator.onLine){gc('scan-offline');return showForm({mode:'prod',code,msg:ft('f_offl')})}
- try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),7000);const res=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_en,brands,nutriments,serving_quantity`,{signal:ac.signal});clearTimeout(to);const j=await res.json();const pr=j&&j.status==1&&j.product;const nu=pr&&pr.nutriments||{};
+ try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),7000);const res=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_en,brands,nutriments,serving_quantity,nova_group`,{signal:ac.signal});clearTimeout(to);const j=await res.json();const pr=j&&j.status==1&&j.product;const nu=pr&&pr.nutriments||{};
   const pos=v=>{v=parseFloat(v);return v>0&&isFinite(v)?v:null};const sq=pos(pr&&pr.serving_quantity);
   // Open Food Facts entries are typed in by volunteers: kcal can be missing, 0, only in kJ, or only per serving. Use the first real number; never accept 0.
   let k=pos(nu['energy-kcal_100g'])||(pos(nu['energy-kj_100g'])||pos(nu['energy_100g'])||0)/4.184||(sq&&pos(nu['energy-kcal_serving'])?nu['energy-kcal_serving']*100/sq:0)||(sq&&pos(nu['energy-kj_serving'])?nu['energy-kj_serving']/4.184*100/sq:0)||null;
   if(k!=null&&k>950)k=null;let p=nu['proteins_100g']!=null&&nu['proteins_100g']!==''?parseFloat(nu['proteins_100g']):(sq&&pos(nu['proteins_serving'])?nu['proteins_serving']*100/sq:null);if(!(p>=0&&p<=100)||(k&&p*4>k*1.15+8))p=null;
-  if(pr&&k!=null){gc('scan-found');const br=(pr.brands||'').split(',')[0].trim(),pn=(pr.product_name_en||pr.product_name||'').trim();const n=(br&&!pn.toLowerCase().includes(br.toLowerCase())?br+' '+pn:pn||br).trim().slice(0,60);$('fsh').textContent=ft('f_scan');return showForm({mode:'prod',code,n,k:Math.round(k*10)/10,p:p!=null?Math.round(p*10)/10:'',g:Math.round(sq||0)||100,msg:ft('f_found')})}
+  if(pr&&k!=null){gc('scan-found');const br=(pr.brands||'').split(',')[0].trim(),pn=(pr.product_name_en||pr.product_name||'').trim();const n=(br&&!pn.toLowerCase().includes(br.toLowerCase())?br+' '+pn:pn||br).trim().slice(0,60);$('fsh').textContent=ft('f_scan');const nv=parseInt(pr.nova_group)||0;return showForm({mode:'prod',code,nova:nv,n,k:Math.round(k*10)/10,p:p!=null?Math.round(p*10)/10:'',g:Math.round(sq||0)||100,msg:ft('f_found')+(nv?'<br>'+novaTag(nv):'')})}
   gc(pr?'scan-nokcal':'scan-miss');const br2=pr?(pr.brands||'').split(',')[0].trim():'',pn2=pr?(pr.product_name_en||pr.product_name||'').trim():'';showForm({mode:'prod',code,n:(br2&&!pn2.toLowerCase().includes(br2.toLowerCase())?br2+' '+pn2:pn2||br2).trim().slice(0,60),p:p!=null?Math.round(p*10)/10:'',g:Math.round(sq||0)||100,msg:ft(pr?'f_nokcal':'f_miss')})}
  catch(e){gc('scan-error');showForm({mode:'prod',code,msg:navigator.onLine?ft('f_miss'):ft('f_offl')})}}
 document.addEventListener('change',async e=>{if(e.target.id!='fcam')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;scanUI(ft('f_scanning'));
